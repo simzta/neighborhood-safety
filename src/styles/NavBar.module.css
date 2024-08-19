@@ -1,10 +1,11 @@
 .nav {
   background-color: teal;
-  box-shadow: 0 2px 8px #f0f1f2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 10px 20px -2px rgba(0, 0, 0, 0.1), 0 0 10px 5px rgba(0, 95, 115, 0.2);
   width: 100%;
-  position: fixed; /* Make the nav bar fixed */
-  top: 0; /* Position it at the top */
-  z-index: 1000; /* Ensure it stays above other content */
+  position: fixed;
+  top: 0;
+  z-index: 1000;
 }
 
 .navContainer {
@@ -29,9 +30,71 @@
   margin-left: 16px;
 }
 
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  z-index: 1001; /* Make sure the hamburger menu is on top */
+}
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 4px 0;
+  transition: 0.4s;
+}
+
+@media (max-width: 1024px) {
+  .navContainer {
+    padding: 0 1rem; /* Adjust padding for smaller screens */
+  }
+
+  .nav {
+    padding: 0.5rem 0; /* Adjust padding for the navbar */
+  }
+
+  .customMenu {
+    display: none !important; /* Hide the menu items on smaller screens */
+  }
+
+  .hamburger {
+    display: flex; /* Show the hamburger menu on smaller screens */
+  }
+
+  .menuOpen {
+    display: flex !important;
+    flex-direction: column;
+    position: absolute;
+    top: 110px;
+    right: 0;
+    background-color: teal;
+    width: 100%;
+    padding: 1rem;
+    margin-right: auto !important;
+  }
+
+  .menuOpen .customMenuItem {
+    display: block;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  .customMenu {
+    display: flex !important; /* Ensure the desktop menu reappears */
+  }
+
+  .menuOpen {
+    display: none !important; /* Hide the mobile menu on large screens */
+  }
+}
+
 .customMenu {
   background-color: teal;
-  margin-left: auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
   display: flex;
   gap: 10px; /* Space between buttons */
 }
@@ -52,7 +115,7 @@
 .customMenuItem:hover {
   background-color: white !important;
   color: teal !important;
-  transform: scale(1.05);
+  /* transform: scale(1.05); */
 }
 
 .customMenuItem:active {

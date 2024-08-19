@@ -83,8 +83,10 @@ const Home: React.FC = () => {
     >
       <main
         style={{
-          flex: "1",
-          maxWidth: "1200px",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          width: "100%",
           margin: "0 auto",
           padding: "32px 16px",
         }}
