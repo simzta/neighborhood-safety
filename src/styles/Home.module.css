@@ -1,0 +1,43 @@
+.container {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.arrowDown::before {
+  content: "⌄";
+  font-size: 2rem;
+  cursor: pointer;
+  margin-top: 20px;
+  color: #005f73;
+  border: none;
+  background: none;
+}
+
+.arrowUp::before {
+  content: "⌃";
+  font-size: 2rem;
+  cursor: pointer;
+  margin-top: 20px;
+  color: #005f73;
+  border: none;
+  background: none;
+}
+
+.placeholderContent {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+  font-size: 24px;
+  font-weight: bold;
+  opacity: 1; /* Ensure the content is visible */
+  transition: opacity 0.5s ease-in-out; /* Smooth transition */
+}
+
+.placeholderContent.active {
+  opacity: 1;
+}

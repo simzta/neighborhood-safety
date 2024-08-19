@@ -1,0 +1,10 @@
+<svg>
+  <pattern id="diagonalHatch" patternUnits="userSpaceOnUse" width="20" height="20">
+
+    <path d="M-1,1 l2,-2
+               M0,20 l20,-20
+               M19,21 l2,-2" 
+            style="stroke:orange; stroke-width:2" fill="none" />
+  </pattern>
+  <rect x="0" y="0" width="100px" height="100px" style="stroke:orange;stroke-width:2" rx="4" fill="url(#diagonalHatch)"/>
+</svg>

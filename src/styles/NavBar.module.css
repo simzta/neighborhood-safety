@@ -1,0 +1,71 @@
+.nav {
+  background-color: teal;
+  box-shadow: 0 2px 8px #f0f1f2;
+  width: 100%;
+  position: fixed; /* Make the nav bar fixed */
+  top: 0; /* Position it at the top */
+  z-index: 1000; /* Ensure it stays above other content */
+}
+
+.navContainer {
+  max-width: 1350px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.logoText {
+  font-weight: bold;
+  font-size: 24px;
+  color: white;
+  margin-left: 16px;
+}
+
+.customMenu {
+  background-color: teal;
+  margin-left: auto;
+  display: flex;
+  gap: 10px; /* Space between buttons */
+}
+
+.customMenuItem {
+  border-radius: 30px !important;
+  border: 2px solid white !important;
+  color: white !important;
+  background-color: transparent !important;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none !important;
+}
+
+.customMenuItem:hover {
+  background-color: white !important;
+  color: teal !important;
+  transform: scale(1.05);
+}
+
+.customMenuItem:active {
+  background-color: #e6e6e6 !important;
+}
+
+.customMenuItem:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.activeMenuItem {
+  color: teal !important;
+  background-color: white !important;
+  border-color: transparent !important;
+}
