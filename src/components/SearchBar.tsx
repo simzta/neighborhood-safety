@@ -19,13 +19,13 @@ const suggestions = [
 
 const SearchBar: React.FC = () => {
   const [currentText, setCurrentText] = useState("");
-  const [isTyping, setIsTyping] = useState(true);
   const [suggestionIndex, setSuggestionIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
   const inputRef = useRef<InputRef>(null);
 
   useEffect(() => {
-    if (!isTyping) return;
+    if (isDeleting) return;
 
     const timeout = setTimeout(() => {
       if (charIndex < suggestions[suggestionIndex].length) {
@@ -34,15 +34,17 @@ const SearchBar: React.FC = () => {
         );
         setCharIndex((prev) => prev + 1);
       } else {
-        setIsTyping(false);
+        setTimeout(() => {
+          setIsDeleting(true);
+        }, 1000);
       }
     }, 150);
 
     return () => clearTimeout(timeout);
-  }, [charIndex, isTyping, suggestionIndex]);
+  }, [charIndex, isDeleting, suggestionIndex]);
 
   useEffect(() => {
-    if (isTyping || document.activeElement === inputRef.current?.input) return;
+    if (!isDeleting) return;
 
     const timeout = setTimeout(() => {
       if (charIndex > 0) {
@@ -50,16 +52,16 @@ const SearchBar: React.FC = () => {
         setCharIndex((prev) => prev - 1);
       } else {
         setSuggestionIndex((prev) => (prev + 1) % suggestions.length);
-        setIsTyping(true);
+        setIsDeleting(false);
       }
     }, 100);
 
     return () => clearTimeout(timeout);
-  }, [charIndex, isTyping]);
+  }, [charIndex, isDeleting]);
 
   const handleFocus = () => {
     setCurrentText("");
-    setIsTyping(false);
+    setIsDeleting(false);
     setCharIndex(0);
   };
 

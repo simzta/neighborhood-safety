@@ -58,7 +58,7 @@ const Home: React.FC = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveIndex((prevIndex) => (prevIndex + 1) % tools.length);
-    }, 8000); // Change tools every 8 seconds
+    }, 8000);
     return () => clearInterval(interval);
   }, [tools.length]);
 
@@ -78,40 +78,12 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div
-      style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}
-    >
-      <main
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          width: "100%",
-          margin: "0 auto",
-          padding: "32px 16px",
-        }}
-      >
-        <section style={{ textAlign: "center" }}>
-          <h1
-            style={{
-              fontSize: "36px",
-              fontWeight: "bold",
-              marginBottom: "16px",
-              textShadow: "1px 1px 2px rgba(0, 95, 115, 0.5)",
-            }}
-          >
-            CPAL Directory
-          </h1>
+    <div className={styles.homeContainer}>
+      <main className={styles.homeMain}>
+        <section className={styles.homeSection}>
+          <h1 className={styles.homeTitle}>CPAL Directory</h1>
           <SearchBar />
-          <h2
-            style={{
-              fontSize: "24px",
-              margin: "3rem 0 0 0",
-              textShadow: "1px 1px 2px rgba(0, 95, 115, 0.5)",
-            }}
-          >
-            Recently Updated Tools
-          </h2>
+          <h2 className={styles.homeSubtitle}>Recently Updated Tools</h2>
           <div className="custom-carousel">
             {visibleTools.map((tool, index) => (
               <div
