@@ -15,28 +15,41 @@ const NavBar: React.FC = () => {
 
   const links = [
     { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/resources", label: "Resources" },
-    { href: "/contact", label: "Contact" },
+    {
+      href: "https://childpovertyactionlab.org/",
+      label: "About",
+      target: "_blank",
+      rel: "noopener noreferrer",
+    },
+    {
+      href: "https://github.com/childpovertyactionlab/",
+      label: "Resources",
+      target: "_blank",
+      rel: "noopener noreferrer",
+    },
+    {
+      href: "https://childpovertyactionlab.github.io/cpaldirectory/#:~:text=If%20you%E2%80%99d%20like%20to%20set%20up%20a%20time%20to%20ask%20any%20data%20questions%20or%20need%20some%20help%20brainstorming%20come%20to%20our%20office%20hours!",
+      label: "Contact",
+      target: "_blank",
+      rel: "noopener noreferrer",
+    },
   ];
 
   const toggleMenu = () => {
     setMenuOpen(!menuOpen);
   };
 
-  // Effect to detect screen size and reset menu state
   useEffect(() => {
     const handleResize = () => {
       const isNowDesktop = window.innerWidth > 1024;
       setIsDesktop(isNowDesktop);
       if (isNowDesktop) {
-        setMenuOpen(false); // Always close mobile menu on desktop
+        setMenuOpen(false);
       }
     };
 
     window.addEventListener("resize", handleResize);
 
-    // Initial check to set correct state
     handleResize();
 
     return () => {
@@ -48,7 +61,9 @@ const NavBar: React.FC = () => {
     <nav className={styles.nav}>
       <div className={styles.navContainer}>
         <div className={styles.logoContainer}>
-          <Image src={logo} alt="CPAL Logo" width={100} height={100} />
+          <a href="/">
+            <Image src={logo} alt="CPAL Logo" width={100} height={100} />
+          </a>
           <span className={styles.logoText}>CHILD POVERTY ACTION LAB</span>
         </div>
 
@@ -71,14 +86,18 @@ const NavBar: React.FC = () => {
             {links.map((link) => (
               <Menu.Item
                 key={link.href}
-                onClick={() => {
-                  router.push(link.href);
-                }}
                 className={`${styles.customMenuItem} ${
                   pathname === link.href ? styles.activeMenuItem : ""
                 }`}
               >
-                {link.label}
+                <a
+                  href={link.href}
+                  target={link.target}
+                  rel={link.rel}
+                  onClick={(e) => e.stopPropagation()} // Prevent default navigation
+                >
+                  {link.label}
+                </a>
               </Menu.Item>
             ))}
           </Menu>
@@ -102,7 +121,9 @@ const NavBar: React.FC = () => {
                   pathname === link.href ? styles.activeMenuItem : ""
                 }`}
               >
-                {link.label}
+                <a href={link.href} target={link.target} rel={link.rel}>
+                  {link.label}
+                </a>
               </Menu.Item>
             ))}
           </Menu>

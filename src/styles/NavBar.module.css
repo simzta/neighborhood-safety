@@ -34,7 +34,7 @@
   display: none;
   flex-direction: column;
   cursor: pointer;
-  z-index: 1001; /* Make sure the hamburger menu is on top */
+  z-index: 1001;
 }
 
 .hamburger div {
@@ -47,19 +47,19 @@
 
 @media (max-width: 1024px) {
   .navContainer {
-    padding: 0 1rem; /* Adjust padding for smaller screens */
+    padding: 0 1rem;
   }
 
   .nav {
-    padding: 0.5rem 0; /* Adjust padding for the navbar */
+    padding: 0.5rem 0;
   }
 
   .customMenu {
-    display: none !important; /* Hide the menu items on smaller screens */
+    display: none !important;
   }
 
   .hamburger {
-    display: flex; /* Show the hamburger menu on smaller screens */
+    display: flex;
   }
 
   .menuOpen {
@@ -83,11 +83,11 @@
 
 @media (min-width: 1025px) {
   .customMenu {
-    display: flex !important; /* Ensure the desktop menu reappears */
+    display: flex !important;
   }
 
   .menuOpen {
-    display: none !important; /* Hide the mobile menu on large screens */
+    display: none !important;
   }
 }
 
@@ -96,7 +96,7 @@
   margin-left: 1rem;
   margin-right: 1rem;
   display: flex;
-  gap: 10px; /* Space between buttons */
+  gap: 10px;
 }
 
 .customMenuItem {
