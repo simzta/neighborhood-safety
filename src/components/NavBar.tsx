@@ -94,7 +94,7 @@ const NavBar: React.FC = () => {
                   href={link.href}
                   target={link.target}
                   rel={link.rel}
-                  onClick={(e) => e.stopPropagation()} // Prevent default navigation
+                  onClick={(e) => e.stopPropagation()}
                 >
                   {link.label}
                 </a>

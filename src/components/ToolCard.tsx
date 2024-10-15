@@ -6,7 +6,12 @@ const ToolCard: React.FC<{
   description: string;
   image: string;
   lastUpdated: string;
-}> = ({ title, description, image, lastUpdated }) => {
+  url: string;
+}> = ({ title, description, image, lastUpdated, url }) => {
+  const handleCardClick = () => {
+    window.open(url, "_blank"); // Open the tool's URL in a new tab
+  };
+
   return (
     <Card
       hoverable
@@ -23,6 +28,7 @@ const ToolCard: React.FC<{
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}
+      onClick={handleCardClick}
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLElement).style.transform = "translateY(-10px)";
         (e.currentTarget as HTMLElement).style.boxShadow =
@@ -80,7 +86,7 @@ const ToolCard: React.FC<{
             bottom: "8px",
             left: "8px",
             fontSize: "0.75rem",
-            color: "#555",
+            color: "#aaa",
           }}
         >
           Last Updated:{" "}

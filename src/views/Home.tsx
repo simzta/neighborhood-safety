@@ -5,12 +5,18 @@ import SearchBar from "../components/SearchBar";
 import ToolCard from "../components/ToolCard";
 import styles from "../styles/Home.module.css";
 import dataTools from "../../data/tools.json";
+import AdvancedSearchModal from "../components/AdvancedSearchModal";
+import { useRouter } from "next/navigation";
+import { Button } from "antd";
 
 const Home: React.FC = () => {
   const [tools, setTools] = useState(dataTools);
   const [visibleTools, setVisibleTools] = useState(tools.slice(0, 4));
   const [activeIndex, setActiveIndex] = useState(0);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const router = useRouter();
+
+  console.log(tools);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -28,16 +34,25 @@ const Home: React.FC = () => {
   }, [activeIndex, tools]);
 
   const handleSearch = (searchText: string) => {
-    console.log("Search value:", searchText);
-    setSearchQuery(searchText);
     const filteredTools = dataTools.filter((tool) =>
       tool.name.toLowerCase().includes(searchText.toLowerCase())
     );
     setTools(filteredTools);
+    router.push(`/results?search=${encodeURIComponent(searchText)}`);
   };
 
-  const handleCardClick = () => {
-    window.open(tools[activeIndex].url, "_blank");
+  const handleAdvancedSearch = (
+    names: string[],
+    tags: string[],
+    matchAllTags: boolean
+  ) => {
+    // Remove the setTools call if it's not needed
+    const query = new URLSearchParams({
+      names: names.join(","),
+      tags: tags.join(","),
+      matchAllTags: matchAllTags.toString(),
+    }).toString();
+    router.push(`/results?${query}`);
   };
 
   return (
@@ -49,27 +64,45 @@ const Home: React.FC = () => {
             <div className={styles.searchContainer}>
               <span>I am looking for tools related to</span>
               <SearchBar onSearch={handleSearch} />
+              <Button
+                onClick={() => setIsModalOpen(true)}
+                style={{
+                  transition: "color 0.3s ease, border-color 0.3s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = "var(--color-primary)";
+                  e.currentTarget.style.borderColor = "var(--color-primary)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = "";
+                  e.currentTarget.style.borderColor = "";
+                }}
+              >
+                Advanced Search
+              </Button>
             </div>
           </div>
           <h2 className={styles.homeSubtitle}>Recently Updated Tools</h2>
           <div className="custom-carousel">
             {visibleTools.map((tool, index) => (
-              <div
-                key={index}
-                className="carousel-item active"
-                onClick={handleCardClick}
-              >
+              <div key={index} className="carousel-item active">
                 <ToolCard
                   title={tool.name}
                   description={tool.description}
                   image={tool.picture}
                   lastUpdated={tool.lastUpdated}
+                  url={tool.url}
                 />
               </div>
             ))}
           </div>
         </section>
       </main>
+      <AdvancedSearchModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSearch={handleAdvancedSearch}
+      />
     </div>
   );
 };

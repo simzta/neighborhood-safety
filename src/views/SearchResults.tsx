@@ -1,32 +1,52 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { useSearchParams } from "next/navigation";
 import ToolCard from "../components/ToolCard";
 import styles from "../styles/SearchResults.module.css";
 import dataTools from "../../data/tools.json";
-import { Tool } from "../types/tool";
 
 const SearchResults: React.FC = () => {
   const searchParams = useSearchParams();
-  const searchTerm = searchParams.get("term") || "";
-  const [filteredTools, setFilteredTools] = useState<Tool[]>([]);
+  const searchQuery = searchParams.get("search");
+  const namesParam = searchParams.get("names");
+  const tagsParam = searchParams.get("tags");
+  const matchAllTagsParam = searchParams.get("matchAllTags") === "true";
 
-  // refactor classNames so that if theres less than 4 tools, it shows 1 column per card so that spacing is always good
-  useEffect(() => {
-    if (searchTerm) {
-      const results = dataTools.filter((tool) =>
-        tool.tags.map((t) => t.toLowerCase()).includes(searchTerm.toLowerCase())
-      );
-      setFilteredTools(results);
-    }
-  }, [searchTerm]);
+  const names = namesParam ? namesParam.split(",") : [];
+  const tags = tagsParam ? tagsParam.split(",") : [];
+
+  const nameFilteredTools =
+    names.length > 0
+      ? dataTools.filter((tool) => names.includes(tool.name))
+      : [];
+
+  const tagFilteredTools =
+    tags.length > 0
+      ? dataTools.filter((tool) =>
+          matchAllTagsParam
+            ? tags.every((tag) => tool.tags.includes(tag))
+            : tags.some((tag) => tool.tags.includes(tag))
+        )
+      : [];
+
+  const searchFilteredTools = searchQuery
+    ? dataTools.filter(
+        (tool) =>
+          tool.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          tool.tags.some((tag) =>
+            tag.toLowerCase().includes(searchQuery.toLowerCase())
+          )
+      )
+    : [];
+
+  const filteredTools = Array.from(
+    new Set([...nameFilteredTools, ...tagFilteredTools, ...searchFilteredTools])
+  );
 
   return (
     <div className={styles.resultsContainer}>
-      <h1 className={styles.resultsTitle}>
-        Tools for &quot;{searchTerm}&quot;
-      </h1>
+      <h1 className={styles.resultsTitle}>Search Results</h1>
       <div className={styles.gridContainer}>
         {filteredTools.length > 0 ? (
           filteredTools.map((tool, index) => (
@@ -36,11 +56,12 @@ const SearchResults: React.FC = () => {
               description={tool.description}
               image={tool.picture}
               lastUpdated={tool.lastUpdated}
+              url={tool.url}
             />
           ))
         ) : (
           <p className={styles.noResults}>
-            No tools found for &quot;{searchTerm}&quot;
+            No tools found for the selected criteria.
           </p>
         )}
       </div>

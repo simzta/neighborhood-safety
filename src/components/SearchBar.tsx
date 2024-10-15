@@ -1,71 +1,53 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Button, Input, InputRef } from "antd";
 import { useRouter } from "next/navigation";
-
-const suggestions = [
-  "all geographies",
-  "census tract",
-  "county",
-  "dashboard",
-  "early development",
-  "external",
-  "fact sheet",
-  "housing",
-  "internal",
-  "mapping tool",
-  "maternal health",
-  "monthly",
-  "neighborhood",
-  "not updated",
-  "organizational",
-  "private",
-  "public safety",
-  "quarterly",
-  "safety",
-  "school campus",
-  "social capital",
-  "utility tool",
-  "web report",
-  "weekly",
-  "well-resourced neighborhoods",
-  "yearly",
-  "zip code",
-];
+import dataTools from "../../data/tools.json";
 
 const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
   onSearch,
 }) => {
+  const [suggestions, setSuggestions] = useState<string[]>([]);
   const [currentText, setCurrentText] = useState("");
   const [filteredSuggestions, setFilteredSuggestions] = useState<string[]>([]);
-  const [activeIndex, setActiveIndex] = useState<number>(-1); // Track the active suggestion
-  const [charIndex, setCharIndex] = useState(0); // For typing animation
-  const [isDeleting, setIsDeleting] = useState(false); // For typing animation
-  const [isAnimationActive, setIsAnimationActive] = useState(true); // Controls the animation state
-  const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0); // Cycling suggestions for typing animation
-  const [isUserInteracting, setIsUserInteracting] = useState(false); // Detects user interaction
+  const [activeIndex, setActiveIndex] = useState<number>(-1);
+  const [charIndex, setCharIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isAnimationActive, setIsAnimationActive] = useState(true);
+  const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0);
+  const [isUserInteracting, setIsUserInteracting] = useState(false);
 
   const inputRef = useRef<InputRef>(null);
-  const suggestionRefs = useRef<(HTMLDivElement | null)[]>([]); // Store refs for each suggestion item
-  const dropdownRef = useRef<HTMLDivElement>(null); // Ref for the dropdown
+  const suggestionRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Typing animation effect
   useEffect(() => {
-    if (isAnimationActive && !isUserInteracting) {
+    const uniqueTags = Array.from(
+      new Set(dataTools.flatMap((tool: any) => tool.tags))
+    ).map((tag) => tag.toLowerCase());
+    setSuggestions(uniqueTags);
+  }, []);
+
+  useEffect(() => {
+    if (isAnimationActive && !isUserInteracting && suggestions.length > 0) {
       const currentSuggestion = suggestions[currentSuggestionIndex];
 
       if (!isDeleting && charIndex < currentSuggestion.length) {
-        setTimeout(() => {
+        animationTimeoutRef.current = setTimeout(() => {
           setCurrentText(currentSuggestion.slice(0, charIndex + 1));
           setCharIndex((prevCharIndex) => prevCharIndex + 1);
         }, 150);
       } else if (isDeleting && charIndex > 0) {
-        setTimeout(() => {
+        animationTimeoutRef.current = setTimeout(() => {
           setCurrentText((prevText) => prevText.slice(0, -1));
           setCharIndex((prevCharIndex) => prevCharIndex - 1);
         }, 100);
       } else if (charIndex === currentSuggestion.length && !isDeleting) {
-        setTimeout(() => setIsDeleting(true), 1000);
+        animationTimeoutRef.current = setTimeout(
+          () => setIsDeleting(true),
+          1000
+        );
       } else if (charIndex === 0 && isDeleting) {
         setIsDeleting(false);
         setCurrentSuggestionIndex(
@@ -73,22 +55,27 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
         );
       }
     }
+    return () => {
+      if (animationTimeoutRef.current) {
+        clearTimeout(animationTimeoutRef.current);
+      }
+    };
   }, [
     charIndex,
     isDeleting,
     currentSuggestionIndex,
     isAnimationActive,
     isUserInteracting,
+    suggestions,
   ]);
 
-  // Filter suggestions based on user input
   useEffect(() => {
     if (currentText && isUserInteracting) {
       const filtered = suggestions.filter((suggestion) =>
         suggestion.toLowerCase().includes(currentText.toLowerCase())
       );
       setFilteredSuggestions(filtered);
-      setActiveIndex(-1); // Reset the active index when input changes
+      setActiveIndex(-1);
 
       if (
         filtered.length === 1 &&
@@ -99,9 +86,8 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
     } else {
       setFilteredSuggestions([]);
     }
-  }, [currentText, isUserInteracting]);
+  }, [currentText, isUserInteracting, suggestions]);
 
-  // Close the dropdown when clicking outside the input or dropdown
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -121,28 +107,38 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
     };
   }, []);
 
+  const handleFocus = () => {
+    setCurrentText(""); // Clear the text when input gains focus
+    setIsAnimationActive(false); // Stop the animation
+    setIsUserInteracting(true);
+    setCharIndex(0);
+    if (animationTimeoutRef.current) {
+      clearTimeout(animationTimeoutRef.current);
+    }
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCurrentText(e.target.value);
-    setIsDeleting(false); // Stop the animation when user starts typing
-    setIsAnimationActive(false); // Disable the animation after user interaction
-    setIsUserInteracting(true); // Mark that user has started interacting
+    setIsDeleting(false);
+    setIsAnimationActive(false);
+    setIsUserInteracting(true);
   };
 
   const handleSearch = (searchTerm: string) => {
     onSearch(searchTerm);
-    setCurrentText(""); // Clear the search bar after a search is triggered
-    router.push(`/results?term=${encodeURIComponent(searchTerm)}`);
+    setCurrentText("");
+    router.push(`/results?search=${encodeURIComponent(searchTerm)}`);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       if (activeIndex >= 0 && filteredSuggestions.length > 0) {
         const selectedSuggestion = filteredSuggestions[activeIndex];
-        setCurrentText(""); // Clear the search bar after search
+        setCurrentText("");
         setFilteredSuggestions([]);
-        handleSearch(selectedSuggestion); // Search using the selected suggestion
+        handleSearch(selectedSuggestion);
       } else {
-        handleSearch(currentText); // Search using the current text
+        handleSearch(currentText);
       }
     }
     if (e.key === "ArrowDown") {
@@ -159,17 +155,6 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
     }
   };
 
-  // Focus event handler - reset only if animation is active
-  const handleFocus = () => {
-    if (isAnimationActive) {
-      setCurrentText(""); // Clear the input only if the animation is active
-    }
-    setIsAnimationActive(false); // Stop animation when user focuses
-    setIsUserInteracting(true); // Mark user interaction
-    setCharIndex(0); // Reset character index for the typing animation
-  };
-
-  // Scroll the active suggestion into view when arrowing up/down
   useEffect(() => {
     if (activeIndex >= 0 && suggestionRefs.current[activeIndex]) {
       suggestionRefs.current[activeIndex]?.scrollIntoView({
@@ -190,7 +175,7 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
         value={currentText}
         onChange={handleChange}
         onKeyDown={handleKeyPress}
-        onFocus={handleFocus} // Clear and stop animation when user clicks into the search bar
+        onFocus={handleFocus}
       />
       {filteredSuggestions.length > 0 && isUserInteracting && (
         <div
@@ -218,7 +203,7 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
                 setCurrentText("");
                 setFilteredSuggestions([]);
                 inputRef.current?.focus();
-                handleSearch(suggestion); // Search when a suggestion is clicked
+                handleSearch(suggestion);
               }}
               style={{
                 padding: "6px 12px",
@@ -242,7 +227,11 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
       )}
       <Button
         onClick={() => handleSearch(currentText)}
-        style={{ marginLeft: "12px" }}
+        style={{
+          marginLeft: "12px",
+          background: "var(--color-primary)",
+          color: "white",
+        }}
       >
         Search
       </Button>
@@ -251,132 +240,3 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
 };
 
 export default SearchBar;
-
-// import React, { useState, useEffect, useRef } from "react";
-// import { Button, Input, InputRef } from "antd";
-// import { useRouter } from "next/navigation";
-
-// const suggestions = [
-//   "all geographies",
-//   "census tract",
-//   "county",
-//   "dashboard",
-//   "early development",
-//   "external",
-//   "fact sheet",
-//   "housing",
-//   "internal",
-//   "mapping tool",
-//   "maternal health",
-//   "monthly",
-//   "neighborhood",
-//   "not updated",
-//   "organizational",
-//   "private",
-//   "public safety",
-//   "quarterly",
-//   "safety",
-//   "school campus",
-//   "social capital",
-//   "utility tool",
-//   "web report",
-//   "weekly",
-//   "well-resourced neighborhoods",
-//   "yearly",
-//   "zip code",
-// ];
-
-// const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
-//   onSearch,
-// }) => {
-//   const [currentText, setCurrentText] = useState("");
-//   const [suggestionIndex, setSuggestionIndex] = useState(0);
-//   const [charIndex, setCharIndex] = useState(0);
-//   const [isDeleting, setIsDeleting] = useState(false);
-//   const [isFocused, setIsFocused] = useState(false);
-//   const inputRef = useRef<InputRef>(null);
-//   const router = useRouter();
-
-//   useEffect(() => {
-//     if (isFocused || isDeleting) return;
-
-//     const timeout = setTimeout(() => {
-//       if (charIndex < suggestions[suggestionIndex].length) {
-//         setCurrentText(
-//           (prev) => prev + suggestions[suggestionIndex][charIndex]
-//         );
-//         setCharIndex((prev) => prev + 1);
-//       } else {
-//         setTimeout(() => {
-//           setIsDeleting(true);
-//         }, 1000);
-//       }
-//     }, 150);
-
-//     return () => clearTimeout(timeout);
-//   }, [charIndex, isDeleting, suggestionIndex, isFocused]);
-
-//   useEffect(() => {
-//     if (!isDeleting || isFocused) return;
-
-//     const timeout = setTimeout(() => {
-//       if (charIndex > 0) {
-//         setCurrentText((prev) => prev.slice(0, -1));
-//         setCharIndex((prev) => prev - 1);
-//       } else {
-//         setSuggestionIndex((prev) => (prev + 1) % suggestions.length);
-//         setIsDeleting(false);
-//       }
-//     }, 100);
-
-//     return () => clearTimeout(timeout);
-//   }, [charIndex, isDeleting, isFocused]);
-
-//   const handleFocus = () => {
-//     setIsFocused(true);
-//     setCurrentText("");
-//     setCharIndex(0);
-//   };
-
-//   const handleBlur = () => {
-//     setIsFocused(false);
-//   };
-
-//   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-//     setCurrentText(e.target.value);
-//     setIsDeleting(false);
-//   };
-
-//   const handleSearch = () => {
-//     if (currentText) {
-//       onSearch(currentText);
-//       router.push(`/results?term=${encodeURIComponent(currentText)}`);
-//     }
-//   };
-
-//   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-//     if (e.key === "Enter") {
-//       handleSearch();
-//     }
-//   };
-
-//   return (
-//     <div style={{ display: "flex", alignItems: "center" }}>
-//       <Input
-//         ref={inputRef}
-//         style={{ width: "300px" }}
-//         placeholder="Search for tags..."
-//         value={currentText}
-//         onFocus={handleFocus}
-//         onBlur={handleBlur}
-//         onChange={handleChange}
-//         onKeyDown={handleKeyPress}
-//       />
-//       <Button onClick={handleSearch} style={{ marginLeft: "12px" }}>
-//         Search
-//       </Button>
-//     </div>
-//   );
-// };
-
-// export default SearchBar;
