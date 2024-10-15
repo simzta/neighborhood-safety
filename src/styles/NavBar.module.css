@@ -1,134 +1,94 @@
 .nav {
-  background-color: var(--color-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 10px 20px -2px rgba(0, 0, 0, 0.1), 0 0 10px 5px rgba(0, 95, 115, 0.2);
-  width: 100%;
+  background-color: var(--color-background);
   position: fixed;
+  width: 100%;
   top: 0;
   z-index: 1000;
+  transition: box-shadow 0.3s ease;
+}
+
+.shadow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #ddd;
 }
 
 .navContainer {
-  max-width: 1350px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0;
+  padding: 0.5rem 1rem;
 }
 
 .logoContainer {
   display: flex;
   align-items: center;
-  width: 100%;
+  padding-right: 1rem;
 }
 
 .logoText {
   font-weight: bold;
-  font-size: 24px;
-  color: white;
-  margin-left: 16px;
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  margin-left: 0.5rem;
 }
 
 .hamburger {
   display: none;
   flex-direction: column;
   cursor: pointer;
-  z-index: 1001;
 }
 
 .hamburger div {
   width: 25px;
   height: 3px;
-  background-color: white;
+  background-color: var(--color-primary);
   margin: 4px 0;
   transition: 0.4s;
 }
 
-@media (max-width: 1024px) {
-  .navContainer {
-    padding: 0 1rem;
-  }
+.menu {
+  display: flex;
+  gap: 1rem;
+}
 
-  .nav {
-    padding: 0.5rem 0;
-  }
+.menuItem {
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
 
-  .customMenu {
-    display: none !important;
-  }
+.menuItem:hover {
+  color: var(--color-secondary);
+}
 
+.menuOpen {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: absolute;
+  top: 70px;
+  right: 50%;
+  transform: translateX(50%);
+  background-color: var(--color-background);
+  width: auto;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 750px) {
   .hamburger {
     display: flex;
   }
 
-  .menuOpen {
-    display: flex !important;
-    flex-direction: column;
-    position: absolute;
-    top: 110px;
-    right: 0;
-    background-color: var(--color-primary);
-    width: 100%;
-    padding: 1rem;
-    margin-right: auto !important;
-  }
-
-  .menuOpen .customMenuItem {
-    display: block;
-    text-align: center;
-    margin-bottom: 1rem;
-  }
-}
-
-@media (min-width: 1025px) {
-  .customMenu {
-    display: flex !important;
+  .menu {
+    display: none; /* Hide menu items by default on smaller screens */
   }
 
   .menuOpen {
-    display: none !important;
+    display: flex; /* Show menu when .menuOpen is added */
   }
-}
-
-.customMenu {
-  background-color: var(--color-primary);
-  margin-left: 1rem;
-  margin-right: 1rem;
-  display: flex;
-  gap: 10px;
-}
-
-.customMenuItem {
-  border-radius: 30px !important;
-  border: 2px solid white !important;
-  color: white !important;
-  background-color: transparent !important;
-  text-decoration: none;
-  font-weight: bold;
-  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-  cursor: pointer;
-  outline: none;
-  box-shadow: none !important;
-}
-
-.customMenuItem:hover {
-  background-color: white !important;
-  color: teal !important;
-  /* transform: scale(1.05); */
-}
-
-.customMenuItem:active {
-  background-color: #e6e6e6 !important;
-}
-
-.customMenuItem:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-.activeMenuItem {
-  color: teal !important;
-  background-color: white !important;
-  border-color: transparent !important;
 }

@@ -2,10 +2,13 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  align-items: center;
+  padding: 0 16px;
 }
 
 .homeMain {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   width: 100%;
@@ -31,10 +34,69 @@
 }
 
 .searchContainer {
-  display: inline-flex;
+  display: flex;
+  flex-direction: row;
   align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
 .searchContainer span {
   margin-right: 8px;
+}
+
+.advancedSearchButton {
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.custom-carousel {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.carousel-item {
+  flex: 1 1 100%;
+  max-width: 300px;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.carousel-item.active {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .carousel-item {
+    flex: 1 1 calc(50% - 16px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel-item {
+    flex: 1 1 calc(25% - 16px);
+  }
+}
+
+@media (max-width: 640px) {
+  .searchContainer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .searchContainer span {
+    margin-right: 0;
+    text-align: center;
+  }
+
+  .advancedSearchButton {
+    margin-top: 4px;
+    margin-left: 0;
+    text-align: center;
+  }
 }

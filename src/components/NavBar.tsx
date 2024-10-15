@@ -1,37 +1,22 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { Menu } from "antd";
 import Image from "next/image";
 import logo from "public/images/logo-cpal-white.svg";
 import styles from "../styles/NavBar.module.css";
 
 const NavBar: React.FC = () => {
-  const router = useRouter();
-  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
+  const [hasShadow, setHasShadow] = useState(false);
 
   const links = [
     { href: "/", label: "Home" },
+    { href: "https://childpovertyactionlab.org/", label: "About" },
+    { href: "https://github.com/childpovertyactionlab/", label: "Resources" },
     {
-      href: "https://childpovertyactionlab.org/",
-      label: "About",
-      target: "_blank",
-      rel: "noopener noreferrer",
-    },
-    {
-      href: "https://github.com/childpovertyactionlab/",
-      label: "Resources",
-      target: "_blank",
-      rel: "noopener noreferrer",
-    },
-    {
-      href: "https://childpovertyactionlab.github.io/cpaldirectory/#:~:text=If%20you%E2%80%99d%20like%20to%20set%20up%20a%20time%20to%20ask%20any%20data%20questions%20or%20need%20some%20help%20brainstorming%20come%20to%20our%20office%20hours!",
+      href: "https://childpovertyactionlab.github.io/cpaldirectory/",
       label: "Contact",
-      target: "_blank",
-      rel: "noopener noreferrer",
     },
   ];
 
@@ -48,86 +33,49 @@ const NavBar: React.FC = () => {
       }
     };
 
-    window.addEventListener("resize", handleResize);
+    const handleScroll = () => {
+      setHasShadow(window.scrollY > 0);
+    };
 
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll);
     handleResize();
 
     return () => {
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
   return (
-    <nav className={styles.nav}>
+    <nav className={`${styles.nav} ${hasShadow ? styles.shadow : ""}`}>
       <div className={styles.navContainer}>
         <div className={styles.logoContainer}>
           <a href="/">
-            <Image src={logo} alt="CPAL Logo" width={100} height={100} />
+            <Image src={logo} alt="CPAL Logo" width={50} height={50} />
           </a>
           <span className={styles.logoText}>CHILD POVERTY ACTION LAB</span>
         </div>
 
-        {/* Hamburger icon for mobile */}
-        {!isDesktop && (
-          <div className={styles.hamburger} onClick={toggleMenu}>
-            <div></div>
-            <div></div>
-            <div></div>
-          </div>
-        )}
+        <div className={styles.hamburger} onClick={toggleMenu}>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
 
-        {/* Desktop menu - Always visible on desktop */}
-        {isDesktop && (
-          <Menu
-            className={`${styles.customMenu}`}
-            mode="horizontal"
-            selectedKeys={[pathname || ""]}
-          >
-            {links.map((link) => (
-              <Menu.Item
-                key={link.href}
-                className={`${styles.customMenuItem} ${
-                  pathname === link.href ? styles.activeMenuItem : ""
-                }`}
-              >
-                <a
-                  href={link.href}
-                  target={link.target}
-                  rel={link.rel}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {link.label}
-                </a>
-              </Menu.Item>
-            ))}
-          </Menu>
-        )}
-
-        {/* Mobile menu - Only visible when `menuOpen` is true */}
-        {!isDesktop && menuOpen && (
-          <Menu
-            className={`${styles.customMenu} ${styles.menuOpen}`}
-            mode="inline"
-            selectedKeys={[pathname || ""]}
-          >
-            {links.map((link) => (
-              <Menu.Item
-                key={link.href}
-                onClick={() => {
-                  router.push(link.href);
-                  setMenuOpen(false); // Close the menu after clicking a link
-                }}
-                className={`${styles.customMenuItem} ${
-                  pathname === link.href ? styles.activeMenuItem : ""
-                }`}
-              >
-                <a href={link.href} target={link.target} rel={link.rel}>
-                  {link.label}
-                </a>
-              </Menu.Item>
-            ))}
-          </Menu>
-        )}
+        <div className={`${styles.menu} ${menuOpen ? styles.menuOpen : ""}`}>
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className={styles.menuItem}
+              target={link.label === "Home" ? "_self" : "_blank"}
+              rel={link.label === "Home" ? undefined : "noopener noreferrer"}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
       </div>
     </nav>
   );

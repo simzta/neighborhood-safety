@@ -108,8 +108,8 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
   }, []);
 
   const handleFocus = () => {
-    setCurrentText(""); // Clear the text when input gains focus
-    setIsAnimationActive(false); // Stop the animation
+    setCurrentText("");
+    setIsAnimationActive(false);
     setIsUserInteracting(true);
     setCharIndex(0);
     if (animationTimeoutRef.current) {
@@ -127,7 +127,6 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
   const handleSearch = (searchTerm: string) => {
     onSearch(searchTerm);
     setCurrentText("");
-    router.push(`/results?search=${encodeURIComponent(searchTerm)}`);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -231,6 +230,14 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
           marginLeft: "12px",
           background: "var(--color-primary)",
           color: "white",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.backgroundColor = "var(--color-secondary)";
+          e.currentTarget.style.color = "white";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.backgroundColor = "var(--color-primary)";
+          e.currentTarget.style.color = "white";
         }}
       >
         Search

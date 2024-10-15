@@ -9,7 +9,7 @@ const ToolCard: React.FC<{
   url: string;
 }> = ({ title, description, image, lastUpdated, url }) => {
   const handleCardClick = () => {
-    window.open(url, "_blank"); // Open the tool's URL in a new tab
+    window.open(url, "_blank");
   };
 
   return (

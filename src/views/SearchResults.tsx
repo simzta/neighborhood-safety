@@ -33,9 +33,9 @@ const SearchResults: React.FC = () => {
   const searchFilteredTools = searchQuery
     ? dataTools.filter(
         (tool) =>
-          tool.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          tool.tags.some((tag) =>
-            tag.toLowerCase().includes(searchQuery.toLowerCase())
+          tool.name.toLowerCase() === searchQuery.toLowerCase() ||
+          tool.tags.some(
+            (tag) => tag.toLowerCase() === searchQuery.toLowerCase()
           )
       )
     : [];

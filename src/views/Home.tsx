@@ -34,11 +34,20 @@ const Home: React.FC = () => {
   }, [activeIndex, tools]);
 
   const handleSearch = (searchText: string) => {
-    const filteredTools = dataTools.filter((tool) =>
-      tool.name.toLowerCase().includes(searchText.toLowerCase())
-    );
-    setTools(filteredTools);
-    router.push(`/results?search=${encodeURIComponent(searchText)}`);
+    if (
+      dataTools.some(
+        (tool) => tool.name.toLowerCase() === searchText.toLowerCase()
+      )
+    ) {
+      const filteredTools = dataTools.filter((tool) =>
+        tool.name.toLowerCase().includes(searchText.toLowerCase())
+      );
+      setTools(filteredTools);
+      router.push(`/results?search=${encodeURIComponent(searchText)}`);
+    } else {
+      setTools([]);
+      router.push(`/results?search=${encodeURIComponent(searchText)}`);
+    }
   };
 
   const handleAdvancedSearch = (
@@ -46,7 +55,6 @@ const Home: React.FC = () => {
     tags: string[],
     matchAllTags: boolean
   ) => {
-    // Remove the setTools call if it's not needed
     const query = new URLSearchParams({
       names: names.join(","),
       tags: tags.join(","),
@@ -65,10 +73,8 @@ const Home: React.FC = () => {
               <span>I am looking for tools related to</span>
               <SearchBar onSearch={handleSearch} />
               <Button
+                className={styles.advancedSearchButton}
                 onClick={() => setIsModalOpen(true)}
-                style={{
-                  transition: "color 0.3s ease, border-color 0.3s ease",
-                }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = "var(--color-primary)";
                   e.currentTarget.style.borderColor = "var(--color-primary)";
