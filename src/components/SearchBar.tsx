@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Button, Input, InputRef } from "antd";
-import { useRouter } from "next/navigation";
 import dataTools from "../../data/tools.json";
 
 const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
@@ -19,7 +18,6 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
   const inputRef = useRef<InputRef>(null);
   const suggestionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
