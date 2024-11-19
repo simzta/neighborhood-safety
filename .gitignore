@@ -19,6 +19,7 @@
 # misc
 .DS_Store
 *.pem
+/data/tools_example.json
 
 # debug
 npm-debug.log*
