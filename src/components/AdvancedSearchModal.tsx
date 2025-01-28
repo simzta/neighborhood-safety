@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import { Modal, Select, Checkbox } from "antd";
+import { Modal, Select, Checkbox, Button } from "antd";
 import { useRouter } from "next/navigation";
 import dataTools from "../../data/tools.json";
-import styles from "../styles/AdvancedSearchModal.module.css";
 const { Option } = Select;
 
 const AdvancedSearchModal: React.FC<{
@@ -35,6 +34,11 @@ const AdvancedSearchModal: React.FC<{
     onClose();
   };
 
+  const handleCustomSearch = () => {
+    router.push("/filter");
+    onClose();
+  };
+
   return (
     <Modal
       title="Advanced Search"
@@ -42,35 +46,84 @@ const AdvancedSearchModal: React.FC<{
       onCancel={onClose}
       onOk={handleSearch}
       okText="Search"
-      okButtonProps={{
-        style: {
-          backgroundColor: "var(--color-primary)",
-          borderColor: "var(--color-primary)",
-        },
-        onMouseEnter: (e) => {
-          e.currentTarget.style.backgroundColor = "var(--color-secondary)";
-          e.currentTarget.style.borderColor = "var(--color-secondary)";
-          e.currentTarget.style.color = "white";
-        },
-        onMouseLeave: (e) => {
-          e.currentTarget.style.backgroundColor = "var(--color-primary)";
-          e.currentTarget.style.borderColor = "var(--color-primary)";
-          e.currentTarget.style.color = "";
-        },
-      }}
-      cancelButtonProps={{
-        className: styles.customCancelButton,
-        onMouseEnter: (e) => {
-          e.currentTarget.style.backgroundColor = "var(--color-secondary)";
-          e.currentTarget.style.borderColor = "var(--color-secondary)";
-          e.currentTarget.style.color = "white";
-        },
-        onMouseLeave: (e) => {
-          e.currentTarget.style.backgroundColor = "white";
-          e.currentTarget.style.borderColor = "";
-          e.currentTarget.style.color = "";
-        },
-      }}
+      footer={
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            padding: "10px 0",
+          }}
+        >
+          <Button
+            key="custom"
+            onClick={handleCustomSearch}
+            style={{
+              backgroundColor: "white",
+              borderColor: "var(--color-primary)",
+              color: "var(--color-primary)",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "var(--color-secondary)";
+              e.currentTarget.style.borderColor = "var(--color-secondary)";
+              e.currentTarget.style.color = "white";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "white";
+              e.currentTarget.style.borderColor = "var(--color-primary)";
+              e.currentTarget.style.color = "var(--color-primary)";
+            }}
+          >
+            Custom Search
+          </Button>
+          <div>
+            <Button
+              key="cancel"
+              onClick={onClose}
+              style={{
+                marginRight: "8px",
+                backgroundColor: "white",
+                borderColor: "var(--color-primary)",
+                color: "var(--color-primary)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor =
+                  "var(--color-secondary)";
+                e.currentTarget.style.borderColor = "var(--color-secondary)";
+                e.currentTarget.style.color = "white";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "white";
+                e.currentTarget.style.borderColor = "var(--color-primary)";
+                e.currentTarget.style.color = "var(--color-primary)";
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              key="submit"
+              type="primary"
+              onClick={handleSearch}
+              style={{
+                backgroundColor: "var(--color-primary)",
+                borderColor: "var(--color-primary)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor =
+                  "var(--color-secondary)";
+                e.currentTarget.style.borderColor = "var(--color-secondary)";
+                e.currentTarget.style.color = "white";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "var(--color-primary)";
+                e.currentTarget.style.borderColor = "var(--color-primary)";
+                e.currentTarget.style.color = "white";
+              }}
+            >
+              Search
+            </Button>
+          </div>
+        </div>
+      }
     >
       <div>
         <h3>Tool Names</h3>

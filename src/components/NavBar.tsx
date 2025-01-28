@@ -15,7 +15,7 @@ const NavBar: React.FC = () => {
     { href: "https://childpovertyactionlab.org/", label: "About" },
     { href: "https://github.com/childpovertyactionlab/", label: "Resources" },
     {
-      href: "https://childpovertyactionlab.github.io/cpaldirectory/",
+      href: "https://childpovertyactionlab.github.io/cpaldirectory/#:~:text=For%20any%20other%20questions%2C%20please%20contact%20our%20team%20at%20(analytics%40childpovertyactionlab.org).",
       label: "Contact",
     },
   ];

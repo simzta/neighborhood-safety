@@ -20,6 +20,7 @@
 .DS_Store
 *.pem
 /data/tools_example.json
+/data/tools_test.json
 
 # debug
 npm-debug.log*

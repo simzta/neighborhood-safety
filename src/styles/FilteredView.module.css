@@ -1,0 +1,232 @@
+.container {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  margin-top: 60px;
+  height: calc(100vh - 60px); /* Subtract navbar height */
+  overflow: hidden; /* Prevent page scroll */
+}
+
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 80px;
+  height: calc(100vh - 140px); /* Subtract navbar + padding */
+  overflow-y: auto; /* Enable vertical scrolling */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+/* Webkit scrollbar styles */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary);
+  border-radius: 3px;
+}
+
+.tagList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.tagList :global(.ant-checkbox-wrapper) {
+  color: var(--color-primary);
+}
+
+.tagList :global(.ant-checkbox-checked .ant-checkbox-inner) {
+  background-color: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+}
+
+.tagList :global(.ant-checkbox-wrapper:hover .ant-checkbox-inner),
+.tagList :global(.ant-checkbox:hover .ant-checkbox-inner) {
+  border-color: var(--color-secondary) !important;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto; /* Enable vertical scrolling */
+  height: calc(100vh - 140px); /* Match sidebar height */
+  padding-right: 1rem;
+}
+
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.cardWrapper {
+  position: relative;
+}
+
+.selectButton {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: auto;
+  width: 32px;
+  height: 32px;
+}
+
+.selectButton.selected {
+  background: var(--color-secondary);
+}
+
+.selectButton:hover {
+  background: var(--color-secondary);
+  transform: scale(1.05);
+}
+
+.createButton {
+  width: 100%;
+  margin-top: 1rem;
+  background: var(--color-primary);
+  border: none;
+  color: white;
+}
+
+.createButton:hover {
+  background: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+  color: white !important;
+}
+
+.createButton:active {
+  background: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+  color: white !important;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    position: static;
+  }
+}
+
+.dateFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.dateFilter :global(.ant-radio-button-wrapper) {
+  text-align: center;
+  margin-bottom: 0.25rem;
+  border-radius: 4px !important;
+  border: 1px solid var(--color-primary) !important;
+  color: var(--color-primary);
+  transition: all 0.3s ease;
+  width: 100%;
+  padding: 4px 8px;
+  margin-left: 0 !important;
+  height: 32px;
+  line-height: 24px;
+  font-size: 0.9rem;
+}
+
+/* Override Ant Design's default border styles */
+.dateFilter :global(.ant-radio-button-wrapper:not(:first-child)::before) {
+  display: none !important;
+}
+
+.dateFilter :global(.ant-radio-button-wrapper-checked) {
+  background: var(--color-primary) !important;
+  color: white !important;
+  border-color: var(--color-primary) !important;
+}
+
+.dateFilter :global(.ant-radio-button-wrapper:hover) {
+  background: var(--color-secondary);
+  color: white;
+  border-color: var(--color-secondary) !important;
+}
+
+/* Remove any default Ant Design spacing */
+.dateFilter :global(.ant-radio-group-button-wrapper) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Ensure each button takes full width */
+.dateFilter :global(.ant-radio-group) {
+  width: 100%;
+}
+
+.noResults {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 300px;
+  max-width: 80%;
+}
+
+.resetButton {
+  width: 100%;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  background: white;
+  border: 1px solid var(--color-primary) !important;
+  color: var(--color-primary);
+  transition: all 0.3s ease;
+  text-align: center;
+  border-radius: 4px !important;
+  height: 32px;
+  line-height: 24px;
+  font-size: 0.9rem;
+  padding: 4px 8px;
+}
+
+.resetButton:hover {
+  background: var(--color-secondary) !important;
+  color: white !important;
+  border-color: var(--color-secondary) !important;
+}
+
+.resetButton:active {
+  background: var(--color-secondary) !important;
+  color: white !important;
+  border-color: var(--color-secondary) !important;
+}
