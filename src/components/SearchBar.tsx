@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Button, Input, InputRef } from "antd";
 import dataTools from "../../data/tools.json";
+import styles from "../styles/SearchBar.module.css";
 
 const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
   onSearch,
@@ -152,6 +153,10 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
     }
   };
 
+  const setSuggestionRef = (index: number, el: HTMLDivElement | null) => {
+    suggestionRefs.current[index] = el;
+  };
+
   useEffect(() => {
     if (activeIndex >= 0 && suggestionRefs.current[activeIndex]) {
       suggestionRefs.current[activeIndex]?.scrollIntoView({
@@ -162,12 +167,10 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
   }, [activeIndex]);
 
   return (
-    <div
-      style={{ position: "relative", display: "flex", alignItems: "center" }}
-    >
+    <div className={styles.searchContainer}>
       <Input
         ref={inputRef}
-        style={{ width: "300px" }}
+        className={styles.inputField}
         placeholder="Search for tags..."
         value={currentText}
         onChange={handleChange}
@@ -175,41 +178,20 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
         onFocus={handleFocus}
       />
       {filteredSuggestions.length > 0 && isUserInteracting && (
-        <div
-          ref={dropdownRef}
-          style={{
-            position: "absolute",
-            top: "100%",
-            left: 0,
-            width: "300px",
-            backgroundColor: "#fff",
-            boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
-            zIndex: 1000,
-            maxHeight: "150px",
-            overflowY: "auto",
-            borderRadius: "4px",
-          }}
-        >
+        <div ref={dropdownRef} className={styles.dropdown}>
           {filteredSuggestions.map((suggestion, index) => (
             <div
               key={index}
-              ref={(el) => {
-                suggestionRefs.current[index] = el;
-              }}
+              ref={(el) => setSuggestionRef(index, el)}
               onClick={() => {
                 setCurrentText("");
                 setFilteredSuggestions([]);
                 inputRef.current?.focus();
                 handleSearch(suggestion);
               }}
-              style={{
-                padding: "6px 12px",
-                cursor: "pointer",
-                borderBottom: "1px solid #f0f0f0",
-                backgroundColor: activeIndex === index ? "#e6f7ff" : "#fff",
-                fontSize: "14px",
-                transition: "background-color 0.2s ease",
-              }}
+              className={`${styles.suggestionItem} ${
+                activeIndex === index ? styles.suggestionItemActive : ""
+              }`}
               onMouseEnter={(e) =>
                 (e.currentTarget.style.backgroundColor = "#f5f5f5")
               }
@@ -224,19 +206,7 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
       )}
       <Button
         onClick={() => handleSearch(currentText)}
-        style={{
-          marginLeft: "12px",
-          background: "var(--color-primary)",
-          color: "white",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = "var(--color-secondary)";
-          e.currentTarget.style.color = "white";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = "var(--color-primary)";
-          e.currentTarget.style.color = "white";
-        }}
+        className={styles.searchButton}
       >
         Search
       </Button>

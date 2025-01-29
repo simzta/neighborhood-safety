@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Card } from "antd";
 import { RightOutlined, CloseOutlined, PlusOutlined } from "@ant-design/icons";
 import styles from "../styles/ToolCard.module.css";
 

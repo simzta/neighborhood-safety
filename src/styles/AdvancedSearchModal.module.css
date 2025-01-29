@@ -1,0 +1,78 @@
+.modalFooter {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.buttonCustom,
+.buttonCancel {
+  background-color: white;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  margin-right: 0.3rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.buttonCustom:hover,
+.buttonCancel:hover {
+  background-color: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+  color: white !important;
+}
+
+.buttonSubmit {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.buttonSubmit:hover {
+  background-color: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+  color: white !important;
+}
+
+.selectContainer {
+  margin-top: 16px;
+}
+
+.toolNames,
+.tags {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.selectContainer :global(.ant-checkbox-checked .ant-checkbox-inner) {
+  background-color: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+}
+
+.selectContainer :global(.ant-checkbox-wrapper:hover .ant-checkbox-inner),
+.selectContainer :global(.ant-checkbox:hover .ant-checkbox-inner) {
+  border-color: var(--color-secondary) !important;
+}
+
+.selectContainer
+  :global(
+    .ant-select-focused:not(.ant-select-disabled).ant-select:not(
+        .ant-select-customize-input
+      )
+      .ant-select-selector
+  ),
+.selectContainer
+  :global(.ant-select:not(.ant-select-disabled):hover .ant-select-selector) {
+  border-color: var(--color-secondary) !important;
+  box-shadow: 0 0 0 2px rgba(var(--color-secondary-rgb), 0.2) !important;
+}
+
+.selectContainer
+  :global(
+    .ant-select-focused:not(.ant-select-disabled).ant-select:not(
+        .ant-select-customize-input
+      )
+      .ant-select-selector
+  ) {
+  border-color: var(--color-secondary) !important;
+}

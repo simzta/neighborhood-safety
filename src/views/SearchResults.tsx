@@ -40,9 +40,16 @@ const SearchResults: React.FC = () => {
       )
     : [];
 
-  const filteredTools = Array.from(
-    new Set([...nameFilteredTools, ...tagFilteredTools, ...searchFilteredTools])
-  );
+  const filteredTools =
+    names.length === 0 && tags.length === 0 && !searchQuery
+      ? dataTools
+      : Array.from(
+          new Set([
+            ...nameFilteredTools,
+            ...tagFilteredTools,
+            ...searchFilteredTools,
+          ])
+        );
 
   return (
     <div className={styles.resultsContainer}>

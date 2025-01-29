@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Modal, Select, Checkbox, Button } from "antd";
 import { useRouter } from "next/navigation";
 import dataTools from "../../data/tools.json";
+import styles from "../styles/AdvancedSearchModal.module.css";
+
 const { Option } = Select;
 
 const AdvancedSearchModal: React.FC<{
@@ -47,31 +49,11 @@ const AdvancedSearchModal: React.FC<{
       onOk={handleSearch}
       okText="Search"
       footer={
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            padding: "10px 0",
-          }}
-        >
+        <div className={styles.modalFooter}>
           <Button
             key="custom"
             onClick={handleCustomSearch}
-            style={{
-              backgroundColor: "white",
-              borderColor: "var(--color-primary)",
-              color: "var(--color-primary)",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "var(--color-secondary)";
-              e.currentTarget.style.borderColor = "var(--color-secondary)";
-              e.currentTarget.style.color = "white";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "white";
-              e.currentTarget.style.borderColor = "var(--color-primary)";
-              e.currentTarget.style.color = "var(--color-primary)";
-            }}
+            className={styles.buttonCustom}
           >
             Custom Search
           </Button>
@@ -79,23 +61,7 @@ const AdvancedSearchModal: React.FC<{
             <Button
               key="cancel"
               onClick={onClose}
-              style={{
-                marginRight: "8px",
-                backgroundColor: "white",
-                borderColor: "var(--color-primary)",
-                color: "var(--color-primary)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor =
-                  "var(--color-secondary)";
-                e.currentTarget.style.borderColor = "var(--color-secondary)";
-                e.currentTarget.style.color = "white";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "white";
-                e.currentTarget.style.borderColor = "var(--color-primary)";
-                e.currentTarget.style.color = "var(--color-primary)";
-              }}
+              className={styles.buttonCancel}
             >
               Cancel
             </Button>
@@ -103,21 +69,7 @@ const AdvancedSearchModal: React.FC<{
               key="submit"
               type="primary"
               onClick={handleSearch}
-              style={{
-                backgroundColor: "var(--color-primary)",
-                borderColor: "var(--color-primary)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor =
-                  "var(--color-secondary)";
-                e.currentTarget.style.borderColor = "var(--color-secondary)";
-                e.currentTarget.style.color = "white";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "var(--color-primary)";
-                e.currentTarget.style.borderColor = "var(--color-primary)";
-                e.currentTarget.style.color = "white";
-              }}
+              className={styles.buttonSubmit}
             >
               Search
             </Button>
@@ -125,8 +77,8 @@ const AdvancedSearchModal: React.FC<{
         </div>
       }
     >
-      <div>
-        <h3>Tool Names</h3>
+      <div className={styles.selectContainer}>
+        <h3 className={styles.toolNames}>Tool Names</h3>
         <Select
           mode="multiple"
           style={{ width: "100%" }}
@@ -140,8 +92,8 @@ const AdvancedSearchModal: React.FC<{
           ))}
         </Select>
       </div>
-      <div style={{ marginTop: "16px" }}>
-        <h3>Tags</h3>
+      <div className={styles.selectContainer}>
+        <h3 className={styles.tags}>Tags</h3>
         <Select
           mode="multiple"
           style={{ width: "100%" }}
@@ -155,7 +107,7 @@ const AdvancedSearchModal: React.FC<{
           ))}
         </Select>
       </div>
-      <div style={{ marginTop: "16px" }}>
+      <div className={styles.selectContainer}>
         <Checkbox
           checked={matchAllTags}
           onChange={(e) => setMatchAllTags(e.target.checked)}
