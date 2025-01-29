@@ -7,7 +7,6 @@ import styles from "../styles/NavBar.module.css";
 
 const NavBar: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(true);
   const [hasShadow, setHasShadow] = useState(false);
 
   const links = [
@@ -26,9 +25,7 @@ const NavBar: React.FC = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      const isNowDesktop = window.innerWidth > 1024;
-      setIsDesktop(isNowDesktop);
-      if (isNowDesktop) {
+      if (window.innerWidth > 1024) {
         setMenuOpen(false);
       }
     };
