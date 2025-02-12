@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import SearchBar from "../components/SearchBar";
 import ToolCard from "../components/ToolCard";
 import styles from "../styles/Home.module.css";
-import dataTools from "../../data/tools.json";
+import dataTools from "../../data/tools_test.json";
 import AdvancedSearchModal from "../components/AdvancedSearchModal";
 import { useRouter } from "next/navigation";
 import { Button } from "antd";
@@ -91,11 +91,12 @@ const Home: React.FC = () => {
             {visibleTools.map((tool, index) => (
               <div key={index} className="carousel-item active">
                 <ToolCard
-                  title={tool.name}
+                  name={tool.name}
                   description={tool.description}
-                  image={tool.picture}
-                  lastUpdated={tool.lastUpdated}
+                  image={tool.image}
+                  toolLastUpdated={tool.toolLastUpdated}
                   url={tool.url}
+                  tags={tool.buckets.topic}
                 />
               </div>
             ))}

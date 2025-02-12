@@ -91,4 +91,8 @@
   .menuOpen {
     display: flex; /* Show menu when .menuOpen is added */
   }
+
+  .logoText {
+    font-size: 0.9rem;
+  }
 }

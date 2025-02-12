@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Button, Input, InputRef } from "antd";
-import dataTools from "../../data/tools.json";
+import dataTools from "../../data/tools_test.json";
 import styles from "../styles/SearchBar.module.css";
+import { topicsDict } from "src/utils/translations";
 
 const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
   onSearch,
@@ -22,10 +23,13 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    const uniqueTags = Array.from(
-      new Set(dataTools.flatMap((tool: any) => tool.tags))
-    ).map((tag) => tag.toLowerCase());
-    setSuggestions(uniqueTags);
+    const uniqueTopics = Array.from(
+      new Set(dataTools.flatMap((tool: any) => tool.buckets.topic))
+    ).map((topic) =>
+      topicsDict[topic as keyof typeof topicsDict]?.toLowerCase()
+    );
+
+    setSuggestions(uniqueTopics.filter(Boolean));
   }, []);
 
   useEffect(() => {
