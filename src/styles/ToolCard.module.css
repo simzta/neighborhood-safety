@@ -201,3 +201,47 @@
   background: #ff7875;
   border-color: #ff7875;
 }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.tag {
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+
+.tag:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .cornerButton::before {
+    transform: translate(0, 0);
+    border-width: 0 50px 50px 0;
+  }
+
+  .cornerButton::after {
+    display: none;
+  }
+
+  .cornerButton svg {
+    transform: rotate(-45deg) translate(10px, 0);
+  }
+
+  .cornerButton:hover::before {
+    transform: translate(0, 0);
+  }
+
+  .cornerButton:hover svg {
+    transform: rotate(-45deg) translate(10px, 0);
+  }
+}

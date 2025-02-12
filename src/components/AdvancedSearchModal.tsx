@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Modal, Select, Checkbox, Button } from "antd";
 import { useRouter } from "next/navigation";
-import dataTools from "../../data/tools.json";
+import dataTools from "../../data/tools_test.json";
 import styles from "../styles/AdvancedSearchModal.module.css";
+import { topicsDict } from "../utils/translations";
 
 const { Option } = Select;
 
@@ -22,8 +23,14 @@ const AdvancedSearchModal: React.FC<{
 
   const toolNames = dataTools.map((tool) => tool.name).sort();
   const uniqueTags = Array.from(
-    new Set(dataTools.flatMap((tool) => tool.tags))
-  ).sort();
+    new Set(dataTools.flatMap((tool) => tool.buckets.topic))
+  )
+    .filter((tag) => tag in topicsDict)
+    .map((tag) => ({
+      key: tag,
+      value: topicsDict[tag as keyof typeof topicsDict],
+    }))
+    .sort((a, b) => a.value.localeCompare(b.value));
 
   const handleSearch = () => {
     onSearch(selectedNames, selectedTags, matchAllTags);
@@ -100,9 +107,9 @@ const AdvancedSearchModal: React.FC<{
           placeholder="Select tags"
           onChange={setSelectedTags}
         >
-          {uniqueTags.map((tag) => (
-            <Option key={tag} value={tag}>
-              {tag}
+          {uniqueTags.map(({ key, value }) => (
+            <Option key={key} value={key}>
+              {value}
             </Option>
           ))}
         </Select>

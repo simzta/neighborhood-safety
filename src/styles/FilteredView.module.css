@@ -2,9 +2,9 @@
   display: flex;
   gap: 2rem;
   padding: 2rem;
-  margin-top: 60px;
-  height: calc(100vh - 60px); /* Subtract navbar height */
-  overflow: hidden; /* Prevent page scroll */
+  margin-top: 2rem;
+  height: calc(100vh - 60px);
+  overflow: hidden;
 }
 
 .sidebar {
@@ -16,15 +16,14 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   position: sticky;
   top: 80px;
-  height: calc(100vh - 140px); /* Subtract navbar + padding */
-  overflow-y: auto; /* Enable vertical scrolling */
+  height: calc(100vh - 140px);
+  overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--color-primary) transparent;
 }
 
-/* Webkit scrollbar styles */
 .sidebar::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
 .sidebar::-webkit-scrollbar-track {
@@ -33,7 +32,7 @@
 
 .sidebar::-webkit-scrollbar-thumb {
   background-color: var(--color-primary);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .tagList {
@@ -59,18 +58,31 @@
 
 .content {
   flex: 1;
-  overflow-y: auto; /* Enable vertical scrolling */
-  height: calc(100vh - 140px); /* Match sidebar height */
+  overflow-y: auto;
+  height: calc(100vh - 140px);
+  margin-top: 1rem;
   padding-right: 1rem;
+  padding-left: 1rem;
+  transition: box-shadow 0.3s ease;
+  padding-bottom: 1rem;
+}
+
+.content.shadow {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 -4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .gridContainer {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 2rem;
+  justify-items: center;
 }
 
 .cardWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
   position: relative;
 }
 
@@ -106,7 +118,7 @@
 
 .createButton {
   width: 100%;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   background: var(--color-primary);
   border: none;
   color: white;
@@ -126,12 +138,65 @@
 
 @media (max-width: 768px) {
   .container {
-    flex-direction: column;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .toggleButton {
+    display: flex !important;
+    position: fixed;
+    top: 5rem;
+    left: 0.5rem;
+    z-index: 9999;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    pointer-events: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .toggleButton.sidebarOpen {
+    transform: translateX(calc(300px - 38px));
   }
 
   .sidebar {
+    position: fixed;
+    top: 98px;
+    left: 0;
+    width: 85%;
+    max-width: 300px;
+    height: 80vh;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 4px 0 8px rgba(0, 95, 115, 0.3);
+    padding-bottom: 20px;
+    overflow-y: auto;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 0.5rem;
     width: 100%;
-    position: static;
+    height: calc(100vh - 98px - 20px);
+    overflow-x: hidden;
+  }
+
+  .gridContainer {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
   }
 }
 
@@ -158,7 +223,6 @@
   font-size: 0.9rem;
 }
 
-/* Override Ant Design's default border styles */
 .dateFilter :global(.ant-radio-button-wrapper:not(:first-child)::before) {
   display: none !important;
 }
@@ -175,13 +239,11 @@
   border-color: var(--color-secondary) !important;
 }
 
-/* Remove any default Ant Design spacing */
 .dateFilter :global(.ant-radio-group-button-wrapper) {
   margin: 0 !important;
   padding: 0 !important;
 }
 
-/* Ensure each button takes full width */
 .dateFilter :global(.ant-radio-group) {
   width: 100%;
 }
@@ -229,4 +291,19 @@
   background: var(--color-secondary) !important;
   color: white !important;
   border-color: var(--color-secondary) !important;
+}
+
+.selectAllClearAllText {
+  color: var(--color-secondary) !important;
+}
+
+.selectAllClearAllText:hover,
+.selectAllClearAllText:active,
+.selectAllClearAllText:focus {
+  color: var(--color-secondary) !important;
+  opacity: 0.8;
+}
+
+.toggleButton {
+  display: none; /* Hidden by default for desktop */
 }

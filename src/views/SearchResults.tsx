@@ -4,7 +4,7 @@ import React from "react";
 import { useSearchParams } from "next/navigation";
 import ToolCard from "../components/ToolCard";
 import styles from "../styles/SearchResults.module.css";
-import dataTools from "../../data/tools.json";
+import dataTools from "../../data/tools_test.json";
 
 const SearchResults: React.FC = () => {
   const searchParams = useSearchParams();
@@ -25,8 +25,8 @@ const SearchResults: React.FC = () => {
     tags.length > 0
       ? dataTools.filter((tool) =>
           matchAllTagsParam
-            ? tags.every((tag) => tool.tags.includes(tag))
-            : tags.some((tag) => tool.tags.includes(tag))
+            ? tags.every((tag) => tool.buckets.topic.includes(tag))
+            : tags.some((tag) => tool.buckets.topic.includes(tag))
         )
       : [];
 
@@ -34,7 +34,7 @@ const SearchResults: React.FC = () => {
     ? dataTools.filter(
         (tool) =>
           tool.name.toLowerCase() === searchQuery.toLowerCase() ||
-          tool.tags.some(
+          tool.buckets.topic.some(
             (tag) => tag.toLowerCase() === searchQuery.toLowerCase()
           )
       )
@@ -59,11 +59,12 @@ const SearchResults: React.FC = () => {
           filteredTools.map((tool, index) => (
             <ToolCard
               key={index}
-              title={tool.name}
+              name={tool.name}
               description={tool.description}
-              image={tool.picture}
-              lastUpdated={tool.lastUpdated}
+              image={tool.image}
+              toolLastUpdated={tool.toolLastUpdated}
               url={tool.url}
+              tags={tool.buckets.topic}
             />
           ))
         ) : (

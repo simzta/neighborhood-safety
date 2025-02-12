@@ -47,12 +47,12 @@ export const statusDict = {
 };
 
 export const cadenceDict = {
+  weekly: "Weekly",
   monthly: "Monthly",
-  yearly: "Yearly",
   quarterly: "Quarterly",
+  yearly: "Yearly",
   adHoc: "Ad Hoc",
   notUpdated: "Not Updated",
-  weekly: "Weekly",
 };
 
 export const imageDict = {
@@ -89,4 +89,29 @@ export const imageDict = {
   criminalJustice3Orange:
     "/images/directory-images/criminal-justice-3-orange.jpg",
   criminalJustice3Pink: "/images/directory-images/criminal-justice-3-pink.jpg",
+};
+
+export const tagsDict = {
+  benefitsDelivery: "Benefits Delivery",
+  dashboard: "Dashboard",
+  earlyDevelopment: "Early Development",
+  external: "External",
+  factSheet: "Fact Sheet",
+  housing: "Housing",
+  internal: "Internal",
+  mappingTool: "Mapping Tool",
+  maternalHealth: "Maternal Health",
+  monthly: "Monthly",
+  notUpdated: "Not Updated",
+  organizational: "Organizational",
+  private: "Private",
+  publicSafety: "Public Safety",
+  quarterly: "Quarterly",
+  safety: "Safety",
+  socialCapital: "Social Capital",
+  utilityTool: "Utility Tool",
+  webReport: "Web Report",
+  weekly: "Weekly",
+  wellResourcedNeighborhoods: "Well-Resourced Neighborhoods",
+  yearly: "Yearly",
 };

@@ -1,25 +1,28 @@
 import React, { useState } from "react";
 import { RightOutlined, CloseOutlined, PlusOutlined } from "@ant-design/icons";
 import styles from "../styles/ToolCard.module.css";
+import { topicsDict } from "../utils/translations";
 
 const ToolCard: React.FC<{
-  title: string;
+  name: string;
   description: string;
   image: string;
-  lastUpdated: string;
+  toolLastUpdated: string;
   url: string;
   onSelect?: () => void;
   isSelected?: boolean;
   showSelect?: boolean;
+  tags?: string[];
 }> = ({
-  title,
+  name,
   description,
   image,
-  lastUpdated,
+  toolLastUpdated,
   url,
   onSelect,
   isSelected,
   showSelect = false,
+  tags = [],
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -37,6 +40,16 @@ const ToolCard: React.FC<{
     onSelect?.();
   };
 
+  // Add this function to generate consistent colors for tags
+  const getTagColor = (tag: string) => {
+    let hash = 0;
+    for (let i = 0; i < tag.length; i++) {
+      hash = tag.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const h = hash % 360;
+    return `hsl(${h}, 70%, 35%)`; // Using HSL for consistent, readable colors
+  };
+
   return (
     <div
       className={`${styles.cardContainer} ${isFlipped ? styles.flipped : ""}`}
@@ -48,7 +61,7 @@ const ToolCard: React.FC<{
           style={{ backgroundImage: `url('${image}')` }}
         >
           <div className={styles.cardTitle}>
-            <h2>{title}</h2>
+            <h2>{name}</h2>
           </div>
           <button
             className={styles.cornerButton}
@@ -80,9 +93,20 @@ const ToolCard: React.FC<{
             <RightOutlined />
           </button>
           <div className={styles.description}>{description}</div>
+          <div className={styles.tags}>
+            {tags.map((tag, index) => (
+              <span
+                key={index}
+                className={styles.tag}
+                style={{ backgroundColor: getTagColor(tag) }}
+              >
+                {topicsDict[tag as keyof typeof topicsDict] || tag}
+              </span>
+            ))}
+          </div>
           <div className={styles.lastUpdated}>
             Last Updated:{" "}
-            {new Date(lastUpdated).toLocaleDateString("en-US", {
+            {new Date(toolLastUpdated).toLocaleDateString("en-US", {
               year: "numeric",
               month: "short",
               day: "numeric",
