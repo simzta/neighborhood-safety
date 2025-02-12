@@ -1,8 +1,7 @@
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
-import "antd/dist/antd";
-import "./globals.css";
 import "antd/dist/reset.css";
+import "./globals.css";
 
 export const metadata = {
   title: "CPAL",

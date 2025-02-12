@@ -25,25 +25,7 @@ const Footer: React.FC = () => {
     <footer className={`${styles.footer} ${hasShadow ? styles.shadow : ""}`}>
       <div className={styles.footerContainer}>
         <p className={styles.footerText}>
-          &copy; CPAL 2024
-          <a
-            href="https://childpovertyactionlab.org/terms-of-use"
-            className={styles.link}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {" "}
-            Terms of Use
-          </a>
-          <a
-            href="https://childpovertyactionlab.org/privacy-policy"
-            className={styles.link}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {" "}
-            Privacy Policy
-          </a>
+          &copy; CPAL {new Date().getFullYear()}
         </p>
       </div>
     </footer>

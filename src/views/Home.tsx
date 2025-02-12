@@ -8,6 +8,7 @@ import dataTools from "../../data/tools_test.json";
 import AdvancedSearchModal from "../components/AdvancedSearchModal";
 import { useRouter } from "next/navigation";
 import { Button } from "antd";
+import { topicsDict } from "src/utils/translations";
 
 const Home: React.FC = () => {
   const [tools, setTools] = useState(dataTools);
@@ -32,19 +33,31 @@ const Home: React.FC = () => {
   }, [activeIndex, tools]);
 
   const handleSearch = (searchText: string) => {
-    if (
-      dataTools.some(
-        (tool) => tool.name.toLowerCase() === searchText.toLowerCase()
-      )
-    ) {
-      const filteredTools = dataTools.filter((tool) =>
-        tool.name.toLowerCase().includes(searchText.toLowerCase())
+    const topicKey =
+      Object.entries(topicsDict).find(
+        ([_, value]) => value.toLowerCase() === searchText.toLowerCase()
+      )?.[0] || searchText;
+
+    const query = new URLSearchParams({
+      names: "",
+      tags: topicKey,
+      matchAllTags: "false",
+    }).toString();
+
+    if (searchText) {
+      const filteredTools = dataTools.filter(
+        (tool) =>
+          tool.name.toLowerCase().includes(searchText.toLowerCase()) ||
+          tool.buckets.topic.some((topic) => {
+            const topicValue = topicsDict[topic as keyof typeof topicsDict];
+            return topicValue?.toLowerCase() === searchText.toLowerCase();
+          })
       );
       setTools(filteredTools);
-      router.push(`/results?search=${encodeURIComponent(searchText)}`);
+      router.push(`/results?${query}`);
     } else {
       setTools([]);
-      router.push(`/results?search=${encodeURIComponent(searchText)}`);
+      router.push(`/results?${query}`);
     }
   };
 
