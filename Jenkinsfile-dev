@@ -29,7 +29,7 @@ pipeline {
         stage('Deployment') {
             steps{
                 script {
-                    sshagent(credentials : ['tollbelt-dev-key']){
+                    sshagent(credentials : ['toolbelt-dev-key']){
                             sh "ssh -o StrictHostKeyChecking=no -l ubuntu ec2-54-234-231-190.compute-1.amazonaws.com 'sudo docker container stop ${env.JOB_NAME} && yes | sudo docker system prune -a --volumes && sudo aws ecr get-login-password --region ${AWS_REGION} | sudo docker login --username AWS --password-stdin ${URL_REGISTRY} && sudo docker pull ${URL_REGISTRY}/$ECR_REPO:${env.BUILD_NUMBER} && sudo docker run -d --name ${env.JOB_NAME} -p 80:3000 ${URL_REGISTRY}/$ECR_REPO:${env.BUILD_NUMBER}'"
                     }    
                 }
