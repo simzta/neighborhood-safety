@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Modal, Select, Checkbox, Button } from "antd";
 import { useRouter } from "next/navigation";
 import dataTools from "../../data/tools_test.json";
@@ -48,6 +48,20 @@ const AdvancedSearchModal: React.FC<{
     onClose();
   };
 
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      if (isOpen) {
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = "unset";
+      }
+
+      return () => {
+        document.body.style.overflow = "unset";
+      };
+    }
+  }, [isOpen]);
+
   return (
     <Modal
       title="Advanced Search"
@@ -92,11 +106,13 @@ const AdvancedSearchModal: React.FC<{
           placeholder="Select tool names"
           onChange={setSelectedNames}
         >
-          {toolNames.map((name) => (
-            <Option key={name} value={name}>
-              {name}
-            </Option>
-          ))}
+          {toolNames
+            .filter((name) => !selectedNames.includes(name))
+            .map((name) => (
+              <Option key={name} value={name}>
+                {name}
+              </Option>
+            ))}
         </Select>
       </div>
       <div className={styles.selectContainer}>
@@ -107,11 +123,13 @@ const AdvancedSearchModal: React.FC<{
           placeholder="Select tags"
           onChange={setSelectedTags}
         >
-          {uniqueTags.map(({ key, value }) => (
-            <Option key={key} value={key}>
-              {value}
-            </Option>
-          ))}
+          {uniqueTags
+            .filter(({ key }) => !selectedTags.includes(key))
+            .map(({ key, value }) => (
+              <Option key={key} value={key}>
+                {value}
+              </Option>
+            ))}
         </Select>
       </div>
       <div className={styles.selectContainer}>

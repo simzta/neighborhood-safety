@@ -88,6 +88,20 @@ const FilteredView = (): JSX.Element => {
     };
   }, [isSidebarOpen]);
 
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      if (isSidebarOpen && window.innerWidth <= 768) {
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = "unset";
+      }
+
+      return () => {
+        document.body.style.overflow = "unset";
+      };
+    }
+  }, [isSidebarOpen]);
+
   const handleCreatePage = () => {
     const names = selectedTools.map((tool) => tool.name).join(",");
     router.push(`/results?names=${encodeURIComponent(names)}`);
