@@ -60,6 +60,7 @@
 
   /* Component Specific */
   --card-width: 280px;
+  --card-height: 420px;
   --input-width: 300px;
   --dropdown-max-height: 150px;
   --navbar-padding: 0.5rem 1rem;

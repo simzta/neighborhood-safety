@@ -1,6 +1,6 @@
 .cardContainer {
   width: var(--card-width);
-  height: 450px;
+  height: var(--card-height);
   perspective: 1000px;
   cursor: pointer;
   position: relative;
@@ -249,7 +249,7 @@
 @media (max-width: 400px) {
   .cardContainer {
     width: var(--card-width);
-    height: 420px;
+    height: var(--card-height);
   }
 
   .cardTitle {
