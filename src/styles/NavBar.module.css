@@ -3,22 +3,23 @@
   position: fixed;
   width: 100%;
   top: 0;
-  z-index: 1000;
-  transition: box-shadow 0.3s ease;
+  z-index: var(--z-navbar);
+  transition: var(--transition-normal);
 }
 
 .shadow {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
   border-bottom: 1px solid #ddd;
 }
 
 .navContainer {
-  max-width: 1200px;
+  max-width: var(--max-width-container);
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 1rem;
+  height: var(--header-height);
 }
 
 .logoContainer {
@@ -28,7 +29,7 @@
 }
 
 .logoText {
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   font-size: 1.2rem;
   color: var(--color-primary);
   margin-left: 0.5rem;
@@ -45,7 +46,7 @@
   height: 3px;
   background-color: var(--color-primary);
   margin: 4px 0;
-  transition: 0.4s;
+  transition: var(--transition-normal);
 }
 
 .menu {
@@ -56,8 +57,8 @@
 .menuItem {
   text-decoration: none;
   color: var(--color-primary);
-  font-weight: 500;
-  transition: color 0.3s ease;
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-normal);
 }
 
 .menuItem:hover {
@@ -69,30 +70,38 @@
   align-items: center;
   flex-direction: column;
   position: absolute;
-  top: 70px;
+  top: var(--header-height);
   right: 50%;
   transform: translateX(50%);
   background-color: var(--color-background);
   width: auto;
   padding: 1rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
 }
 
-@media (max-width: 750px) {
+@media (max-width: 768px) {
   .hamburger {
     display: flex;
   }
 
   .menu {
-    display: none; /* Hide menu items by default on smaller screens */
+    display: none;
   }
 
   .menuOpen {
-    display: flex; /* Show menu when .menuOpen is added */
+    display: flex;
   }
 
   .logoText {
-    font-size: 0.9rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .navContainer {
+    height: var(--mobile-header-height);
+  }
+
+  .menuOpen {
+    top: var(--mobile-header-height);
   }
 }

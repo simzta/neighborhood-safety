@@ -4,9 +4,10 @@ import dataTools from "../../data/tools_test.json";
 import styles from "../styles/SearchBar.module.css";
 import { topicsDict } from "src/utils/translations";
 
-const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
-  onSearch,
-}) => {
+const SearchBar: React.FC<{
+  onSearch: (value: string) => void;
+  onAdvancedSearch: () => void;
+}> = ({ onSearch, onAdvancedSearch }) => {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [currentText, setCurrentText] = useState("");
   const [filteredSuggestions, setFilteredSuggestions] = useState<string[]>([]);
@@ -208,12 +209,22 @@ const SearchBar: React.FC<{ onSearch: (value: string) => void }> = ({
           ))}
         </div>
       )}
-      <Button
-        onClick={() => handleSearch(currentText)}
-        className={styles.searchButton}
-      >
-        Search
-      </Button>
+      <div className={styles.buttonGroup}>
+        <Button
+          type="primary"
+          onClick={() => handleSearch(currentText)}
+          className={styles.searchButton}
+        >
+          Search
+        </Button>
+        <Button
+          type="default"
+          onClick={onAdvancedSearch}
+          className={styles.advancedSearchButton}
+        >
+          Advanced Search
+        </Button>
+      </div>
     </div>
   );
 };

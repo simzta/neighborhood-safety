@@ -3,34 +3,37 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 32px;
+  padding: var(--section-padding);
   text-align: center;
   min-height: calc(100vh - 120px);
 }
 
 .resultsTitle {
-  font-size: 36px;
-  font-weight: bold;
-  margin-bottom: 24px;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
   color: var(--color-primary);
-  text-shadow: 1px 1px 2px rgba(0, 95, 115, 0.5);
+  text-shadow: var(--shadow-text);
 }
 
 .gridContainer {
   display: grid;
   grid-template-columns: repeat(auto-fit, 300px);
-  column-gap: 2rem;
-  row-gap: 2rem;
+  gap: var(--space-lg);
   justify-content: center;
-  width: fit-content;
-  margin: 0 auto;
+  width: 100%;
   max-width: 1400px;
-  margin-top: 2rem;
+  margin: var(--space-lg) auto 0;
 }
 
 .noResults {
-  font-size: 18px;
+  font-size: var(--font-size-lg);
   color: var(--color-secondary);
+}
+
+@media (max-width: 400px) {
+  .gridContainer {
+    grid-template-columns: repeat(auto-fit, 280px);
+  }
 }
 
 @media (max-width: 1400px) {

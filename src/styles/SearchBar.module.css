@@ -2,51 +2,66 @@
   position: relative;
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .searchContainer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buttonGroup {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .inputField {
+    width: 100%;
+  }
 }
 
 .inputField {
-  width: 300px;
+  width: var(--input-width);
 }
 
 .dropdown {
   position: absolute;
   top: 100%;
   left: 0;
-  width: 300px;
-  background-color: #fff;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
-  max-height: 150px;
+  width: var(--input-width);
+  background-color: var(--color-background);
+  box-shadow: var(--shadow-sm);
+  z-index: var(--z-tooltip);
+  max-height: var(--dropdown-max-height);
   overflow-y: auto;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .suggestionItem {
   padding: 6px 12px;
   cursor: pointer;
   border-bottom: 1px solid #f0f0f0;
-  background-color: #fff;
-  font-size: 14px;
+  background-color: var(--color-background);
+  font-size: var(--font-size-sm);
   transition: background-color 0.2s ease;
 }
 
 .suggestionItem:hover {
-  background-color: #f5f5f5 !important;
+  background-color: #f5f5f5;
 }
 
 .suggestionItemActive {
-  background-color: #e6f7ff !important;
+  background-color: #e6f7ff;
 }
 
 .searchButton {
   margin-left: 8px;
   margin-right: 4px;
-  background: var(--color-primary);
-  color: white;
-  transition: background-color 0.2s ease;
 }
 
-.searchButton:hover {
-  background-color: var(--color-secondary) !important;
-  color: white !important;
+.buttonGroup {
+  display: flex;
+  gap: 8px;
 }

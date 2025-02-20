@@ -1,137 +1,48 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Checkbox, Radio, Button } from "antd";
 import { useRouter } from "next/navigation";
-import ToolCard from "../components/ToolCard";
+import { Checkbox, Radio, Button } from "antd";
+
+// data
 import dataTools from "../../data/tools_test.json";
+
+// components
+import ToolCard from "../components/ToolCard";
+
+// hooks
+import { useToolFilters } from "../hooks/useToolFilters";
+
+// types
+import { FilterState } from "../types";
+
+// styles
 import styles from "../styles/FilteredView.module.css";
-import { Tool } from "../types/tool";
+
+// utilities
 import {
   topicsDict,
   geographiesDict,
   cadenceDict,
-  statusDict,
 } from "../utils/translations";
 
-const FilteredView: React.FC = () => {
-  const [filteredTools, setFilteredTools] = useState<Tool[]>(dataTools);
-  const [selectedTools, setSelectedTools] = useState<Tool[]>(dataTools);
-  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
-  const [selectedGeos, setSelectedGeos] = useState<string[]>([]);
-  const [selectedCadences, setSelectedCadences] = useState<string[]>([]);
-  const [selectedStatuses, setSelectedStatuses] = useState<string[]>([]);
-  const [updateThreshold, setUpdateThreshold] = useState<string>("all");
+const FilteredView = (): JSX.Element => {
+  const router = useRouter();
+  const {
+    filteredTools,
+    selectedTools,
+    filters,
+    counts,
+    filteredCounts,
+    handleFilterChange,
+    handleUpdateThresholdChange,
+    toggleToolSelection,
+    resetFilters,
+  } = useToolFilters(dataTools);
+
   const [hasShadow, setHasShadow] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
-  const router = useRouter();
   const containerRef = React.useRef<HTMLDivElement | null>(null);
-
-  const counts = dataTools.reduce(
-    (
-      acc: {
-        topics: { [key: string]: number };
-        geos: { [key: string]: number };
-        cadences: { [key: string]: number };
-      },
-      tool
-    ) => {
-      tool.buckets.topic.forEach((tag) => {
-        if (tag in topicsDict) {
-          acc.topics[tag] = (acc.topics[tag] || 0) + 1;
-        }
-      });
-      tool.buckets.geography?.forEach((geo) => {
-        if (geo in geographiesDict) {
-          acc.geos[geo] = (acc.geos[geo] || 0) + 1;
-        }
-      });
-      if (tool.buckets.cadence && tool.buckets.cadence in cadenceDict) {
-        acc.cadences[tool.buckets.cadence] =
-          (acc.cadences[tool.buckets.cadence] || 0) + 1;
-      }
-      return acc;
-    },
-    { topics: {}, geos: {}, cadences: {} }
-  );
-
-  const filteredCounts = filteredTools.reduce(
-    (
-      acc: {
-        geos: { [key: string]: number };
-        cadences: { [key: string]: number };
-      },
-      tool
-    ) => {
-      tool.buckets.geography?.forEach((geo) => {
-        if (geo in geographiesDict) {
-          acc.geos[geo] = (acc.geos[geo] || 0) + 1;
-        }
-      });
-      if (tool.buckets.cadence && tool.buckets.cadence in cadenceDict) {
-        acc.cadences[tool.buckets.cadence] =
-          (acc.cadences[tool.buckets.cadence] || 0) + 1;
-      }
-      return acc;
-    },
-    { geos: {}, cadences: {} }
-  );
-
-  useEffect(() => {
-    let filtered = dataTools;
-
-    if (selectedTopics.length > 0) {
-      filtered = filtered.filter((tool) =>
-        tool.buckets.topic.some(
-          (tag) => selectedTopics.includes(tag) && tag in topicsDict
-        )
-      );
-    }
-
-    if (selectedGeos.length > 0) {
-      filtered = filtered.filter((tool) =>
-        selectedGeos.every(
-          (geo) =>
-            tool.buckets.geography?.includes(geo) && geo in geographiesDict
-        )
-      );
-    }
-
-    if (selectedCadences.length > 0) {
-      filtered = filtered.filter((tool) =>
-        selectedCadences.every(
-          (cadence) =>
-            tool.buckets.cadence === cadence && cadence in cadenceDict
-        )
-      );
-    }
-
-    if (updateThreshold !== "all") {
-      const now = new Date();
-      const thresholds: { [key: string]: number } = {
-        "6months": 180,
-        "1year": 365,
-        "2years": 730,
-      };
-
-      filtered = filtered.filter((tool) => {
-        const toolDate = new Date(tool.toolLastUpdated);
-        const daysDifference = Math.floor(
-          (now.getTime() - toolDate.getTime()) / (1000 * 60 * 60 * 24)
-        );
-        return daysDifference <= thresholds[updateThreshold];
-      });
-    }
-
-    setFilteredTools(filtered);
-    setSelectedTools(filtered);
-  }, [
-    selectedTopics,
-    selectedGeos,
-    selectedCadences,
-    selectedStatuses,
-    updateThreshold,
-  ]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -177,30 +88,6 @@ const FilteredView: React.FC = () => {
     };
   }, [isSidebarOpen]);
 
-  const handleFilterChange = (
-    value: string,
-    filterType: "topics" | "geos" | "cadences" | "statuses"
-  ) => {
-    const setterMap = {
-      topics: setSelectedTopics,
-      geos: setSelectedGeos,
-      cadences: setSelectedCadences,
-      statuses: setSelectedStatuses,
-    };
-
-    setterMap[filterType]((prev) =>
-      prev.includes(value) ? prev.filter((t) => t !== value) : [...prev, value]
-    );
-  };
-
-  const toggleToolSelection = (tool: Tool) => {
-    setSelectedTools((prev) =>
-      prev.includes(tool)
-        ? prev.filter((t) => t.name !== tool.name)
-        : [...prev, tool]
-    );
-  };
-
   const handleCreatePage = () => {
     const names = selectedTools.map((tool) => tool.name).join(",");
     router.push(`/results?names=${encodeURIComponent(names)}`);
@@ -228,13 +115,16 @@ const FilteredView: React.FC = () => {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            marginTop: "0",
           }}
         >
           Topics
           <div>
             <Button
               type="link"
-              onClick={() => setSelectedTopics(Object.keys(counts.topics))}
+              onClick={() =>
+                handleFilterChange(Object.keys(counts.topics), "topics")
+              }
               className={styles.selectAllClearAllText}
               style={{ marginRight: "8px" }}
             >
@@ -242,7 +132,7 @@ const FilteredView: React.FC = () => {
             </Button>
             <Button
               type="link"
-              onClick={() => setSelectedTopics([])}
+              onClick={() => handleFilterChange([], "topics")}
               className={styles.selectAllClearAllText}
             >
               Clear all
@@ -259,7 +149,8 @@ const FilteredView: React.FC = () => {
             .map(([tag, count]) => (
               <Checkbox
                 key={tag}
-                checked={selectedTopics.includes(tag)}
+                className="filtered-view-checkbox"
+                checked={filters.topics.includes(tag)}
                 onChange={() => handleFilterChange(tag, "topics")}
               >
                 {topicsDict[tag as keyof typeof topicsDict]} ({count})
@@ -277,7 +168,7 @@ const FilteredView: React.FC = () => {
           Geography
           <Button
             type="link"
-            onClick={() => setSelectedGeos([])}
+            onClick={() => handleFilterChange([], "geos")}
             className={styles.selectAllClearAllText}
           >
             Clear all
@@ -295,7 +186,7 @@ const FilteredView: React.FC = () => {
             .map(([geo]) => (
               <Checkbox
                 key={geo}
-                checked={selectedGeos.includes(geo)}
+                checked={filters.geos.includes(geo)}
                 onChange={() => handleFilterChange(geo, "geos")}
               >
                 {geographiesDict[geo as keyof typeof geographiesDict]} (
@@ -314,7 +205,7 @@ const FilteredView: React.FC = () => {
           Data Update Frequency
           <Button
             type="link"
-            onClick={() => setSelectedCadences([])}
+            onClick={() => handleFilterChange([], "cadences")}
             className={styles.selectAllClearAllText}
           >
             Clear all
@@ -330,7 +221,7 @@ const FilteredView: React.FC = () => {
             .map(([cadence]) => (
               <Checkbox
                 key={cadence}
-                checked={selectedCadences.includes(cadence)}
+                checked={filters.cadences.includes(cadence)}
                 onChange={() => handleFilterChange(cadence, "cadences")}
               >
                 {cadenceDict[cadence as keyof typeof cadenceDict]} (
@@ -341,9 +232,13 @@ const FilteredView: React.FC = () => {
 
         <h3>Show Tools Updated Within:</h3>
         <Radio.Group
-          onChange={(e) => setUpdateThreshold(e.target.value)}
-          value={updateThreshold}
-          className={styles.dateFilter}
+          className="filtered-view-radio"
+          onChange={(e) =>
+            handleUpdateThresholdChange(
+              e.target.value as FilterState["updateThreshold"]
+            )
+          }
+          value={filters.updateThreshold}
         >
           <Radio.Button value="all">All Time</Radio.Button>
           <Radio.Button value="6months">6 Months</Radio.Button>
@@ -353,14 +248,7 @@ const FilteredView: React.FC = () => {
 
         <Button
           type="default"
-          onClick={() => {
-            setSelectedTopics([]);
-            setSelectedGeos([]);
-            setSelectedCadences([]);
-            setSelectedStatuses([]);
-            setSelectedTools([]);
-            setUpdateThreshold("all");
-          }}
+          onClick={resetFilters}
           className={styles.resetButton}
         >
           Reset All Filters

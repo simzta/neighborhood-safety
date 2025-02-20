@@ -1,28 +1,27 @@
 .container {
   display: flex;
-  gap: 2rem;
-  padding: 2rem;
-  margin-top: 2rem;
-  height: calc(100vh - 60px);
+  gap: var(--space-lg);
+  padding: var(--section-padding);
+  margin-top: var(--space-lg);
+  height: calc(100vh - var(--header-height));
   overflow: hidden;
 }
 
 .sidebar {
-  width: 300px;
+  width: var(--sidebar-width);
   flex-shrink: 0;
-  padding: 1rem;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: var(--content-padding);
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-top: 1rem;
   position: sticky;
-  top: 80px;
-  height: calc(100vh - 140px);
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) transparent;
+  /* scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent; */
 }
 
-.sidebar::-webkit-scrollbar {
+/* .sidebar::-webkit-scrollbar {
   width: 4px;
 }
 
@@ -33,27 +32,13 @@
 .sidebar::-webkit-scrollbar-thumb {
   background-color: var(--color-primary);
   border-radius: 4px;
-}
+} */
 
 .tagList {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   margin-bottom: 2rem;
-}
-
-.tagList :global(.ant-checkbox-wrapper) {
-  color: var(--color-primary);
-}
-
-.tagList :global(.ant-checkbox-checked .ant-checkbox-inner) {
-  background-color: var(--color-secondary) !important;
-  border-color: var(--color-secondary) !important;
-}
-
-.tagList :global(.ant-checkbox-wrapper:hover .ant-checkbox-inner),
-.tagList :global(.ant-checkbox:hover .ant-checkbox-inner) {
-  border-color: var(--color-secondary) !important;
 }
 
 .content {
@@ -73,8 +58,8 @@
 
 .gridContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--space-lg);
   justify-items: center;
 }
 
@@ -148,8 +133,8 @@
     top: 5rem;
     left: 0.5rem;
     z-index: 9999;
-    width: 40px;
-    height: 40px;
+    width: 35px;
+    height: 35px;
     border-radius: 50%;
     background-color: var(--color-primary);
     color: white;
@@ -161,6 +146,7 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     pointer-events: auto;
     transition: transform 0.3s ease;
+    padding-bottom: 0.3rem;
   }
 
   .toggleButton.sidebarOpen {
@@ -169,7 +155,7 @@
 
   .sidebar {
     position: fixed;
-    top: 98px;
+    top: 80px;
     left: 0;
     width: 85%;
     max-width: 300px;
@@ -180,11 +166,21 @@
     box-shadow: 4px 0 8px rgba(0, 95, 115, 0.3);
     padding-bottom: 20px;
     overflow-y: auto;
+    /* scrollbar-width: auto;
+    scrollbar-color: initial; */
   }
 
   .sidebar.open {
     transform: translateX(0);
   }
+
+  /* .sidebar::-webkit-scrollbar,
+  .sidebar::-webkit-scrollbar-track,
+  .sidebar::-webkit-scrollbar-thumb {
+    width: initial;
+    background: initial;
+    border-radius: initial;
+  } */
 
   .content {
     margin-left: 0;
@@ -205,46 +201,6 @@
   flex-direction: column;
   gap: 0.5rem;
   margin-bottom: 2rem;
-  width: 100%;
-}
-
-.dateFilter :global(.ant-radio-button-wrapper) {
-  text-align: center;
-  margin-bottom: 0.25rem;
-  border-radius: 4px !important;
-  border: 1px solid var(--color-primary) !important;
-  color: var(--color-primary);
-  transition: all 0.3s ease;
-  width: 100%;
-  padding: 4px 8px;
-  margin-left: 0 !important;
-  height: 32px;
-  line-height: 24px;
-  font-size: 0.9rem;
-}
-
-.dateFilter :global(.ant-radio-button-wrapper:not(:first-child)::before) {
-  display: none !important;
-}
-
-.dateFilter :global(.ant-radio-button-wrapper-checked) {
-  background: var(--color-primary) !important;
-  color: white !important;
-  border-color: var(--color-primary) !important;
-}
-
-.dateFilter :global(.ant-radio-button-wrapper:hover) {
-  background: var(--color-secondary);
-  color: white;
-  border-color: var(--color-secondary) !important;
-}
-
-.dateFilter :global(.ant-radio-group-button-wrapper) {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.dateFilter :global(.ant-radio-group) {
   width: 100%;
 }
 
@@ -277,7 +233,7 @@
   border-radius: 4px !important;
   height: 32px;
   line-height: 24px;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
   padding: 4px 8px;
 }
 
