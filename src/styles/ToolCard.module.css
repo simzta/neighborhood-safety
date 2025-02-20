@@ -253,13 +253,14 @@
   }
 
   .cardTitle {
-    top: 50px;
+    top: 80px;
     padding: 8px;
     margin: 0 12px;
   }
 
   .backContent {
     padding: 16px;
+    padding-top: 60px;
   }
 
   .description {
