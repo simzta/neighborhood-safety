@@ -282,29 +282,28 @@ const FilteredView = (): JSX.Element => {
         ref={containerRef}
         className={`${styles.content} ${hasShadow ? styles.shadow : ""}`}
       >
-        <div className={styles.gridContainer}>
-          {filteredTools.length > 0 ? (
-            filteredTools.map((tool, index) => (
-              <div key={index} className={styles.cardWrapper}>
-                <ToolCard
-                  name={tool.name}
-                  description={tool.description}
-                  image={tool.image}
-                  toolLastUpdated={tool.toolLastUpdated}
-                  url={tool.url}
-                  tags={tool.buckets.topic}
-                  onSelect={() => toggleToolSelection(tool)}
-                  isSelected={selectedTools.includes(tool)}
-                  showSelect={true}
-                />
-              </div>
-            ))
-          ) : (
-            <div className={styles.noResults}>
-              There are no results based on your applied filters.
-            </div>
-          )}
-        </div>
+        {filteredTools.length > 0 ? (
+          <div className={styles.gridContainer}>
+            {filteredTools.map((tool, index) => (
+              <ToolCard
+                key={index}
+                name={tool.name}
+                description={tool.description}
+                image={tool.image}
+                toolLastUpdated={tool.toolLastUpdated}
+                url={tool.url}
+                tags={tool.buckets.topic}
+                onSelect={() => toggleToolSelection(tool)}
+                isSelected={selectedTools.includes(tool)}
+                showSelect={true}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className={styles.noResults}>
+            There are no results based on your applied filters.
+          </div>
+        )}
       </div>
     </div>
   );

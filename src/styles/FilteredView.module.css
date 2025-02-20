@@ -2,7 +2,6 @@
   display: flex;
   gap: var(--space-lg);
   padding: var(--section-padding);
-  margin-top: var(--space-lg);
   height: calc(100vh - var(--header-height));
   overflow: hidden;
 }
@@ -28,11 +27,10 @@
 
 .content {
   flex: 1;
+  overflow-y: auto;
+  padding: 0 1rem 1rem;
   margin-top: 1rem;
-  padding-right: 1rem;
-  padding-left: 1rem;
   transition: box-shadow 0.3s ease;
-  padding-bottom: 1rem;
 }
 
 .content.shadow {
@@ -108,6 +106,8 @@
   .container {
     margin-top: 0;
     padding-top: 0;
+    overflow: visible;
+    height: auto;
   }
 
   .toggleButton {
@@ -160,15 +160,19 @@
   }
 
   .content {
-    margin-left: 0;
+    overflow: visible;
     padding: 0.5rem;
-    width: 100%;
-    overflow-x: hidden;
+    margin: 0;
+    height: auto;
+  }
+
+  .content.shadow {
+    box-shadow: none;
   }
 
   .gridContainer {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1rem;
+    max-width: 300px;
+    margin: 0 auto;
   }
 
   .createButton {
