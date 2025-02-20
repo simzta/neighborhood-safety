@@ -1,0 +1,595 @@
+[
+  {
+    "name": "2024 Bond Package Projects in Infrastructure Deserts",
+    "description": "A web map tracking current projects from the 2024 City of Dallas bond package and reviewing which of them align with the 2022 SMU infrastructure desert analysis.",
+    "url": "https://childpovertyactionlab.github.io/dallas-bond-proposition/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["wellResourcedNeighborhoods"],
+      "audience": "external",
+      "status": "notUpdated",
+      "cadence": "notUpdated",
+      "geography": [""]
+    },
+    "image": "/images/directory-images/housing-1-green-orange.jpg",
+    "toolCreated": "2024-05-08T00:00:00Z",
+    "toolLastUpdated": "2024-05-08T00:00:00Z",
+    "dataLastUpdated": "2024-05-08T00:00:00Z"
+  },
+  {
+    "name": "Service Area Generator",
+    "description": "A utility intended facilitate the definition of specific service areas. Defined areas within this tool will be integrated into future dashboards developed by the Child Poverty Action Lab (CPAL).",
+    "url": "https://cpal.shinyapps.io/service-area-generator/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["wellResourcedNeighborhoods"],
+      "audience": "external",
+      "status": "notUpdated",
+      "cadence": "notUpdated",
+      "geography": [""]
+    },
+    "image": "/images/directory-images/housing-1-blue.jpg",
+    "toolCreated": "2024-05-08T00:00:00Z",
+    "toolLastUpdated": "2024-05-08T00:00:00Z",
+    "dataLastUpdated": "2024-05-08T00:00:00Z"
+  },
+  {
+    "name": "Child Care Quality Dollars",
+    "description": "A web report summarizing the amounts of child care quality dollars being spent by different child care centers across Dallas County by zip code intende to help identify where funds are being allocated.",
+    "url": "https://childpovertyactionlab.github.io/cca-map/",
+    "pillar": "earlyDevelopment",
+    "buckets": {
+      "topic": ["earlyDevelopment"],
+      "audience": "internal",
+      "status": "notUpdated",
+      "cadence": "notUpdated",
+      "geography": [""]
+    },
+    "image": "/images/directory-images/benefits-delivery-1.jpg",
+    "toolCreated": "2024-04-08T00:00:00Z",
+    "toolLastUpdated": "2024-04-08T00:00:00Z",
+    "dataLastUpdated": "2024-04-08T00:00:00Z"
+  },
+  {
+    "name": "WIC Uptake Tool",
+    "description": "The WIC Uptake Tool is a dynamic dashboard designed for power users, offering monthly updates on WIC participation across Dallas County. It provides a deep dive into Local Agency 7 clinics, enabling targeted insights and actions.",
+    "url": "https://cpal.shinyapps.io/wic-uptake-tool/",
+    "pillar": "earlyDevelopment",
+    "buckets": {
+      "topic": ["earlyDevelopment"],
+      "audience": "external",
+      "geography": ["censusTract"],
+      "cadence": "monthly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/benefits-delivery-1.jpg",
+    "toolCreated": "2024-04-05T00:00:00Z",
+    "toolLastUpdated": "2024-04-05T00:00:00Z",
+    "dataLastUpdated": "2024-04-05T00:00:00Z"
+  },
+  {
+    "name": "Urban Blight Tracker",
+    "description": "The Urban Blight Tracker is a web-based tool to view and visualize data on urban blight in Dallas, Texas.",
+    "url": "https://urbanblighttracker.org/",
+    "pillar": "publicSafety",
+    "buckets": {
+      "topic": ["publicSafety"],
+      "audience": "external",
+      "cadence": "yearly",
+      "geography": [""],
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-blue.jpg",
+    "toolCreated": "2024-03-29T00:00:00Z",
+    "toolLastUpdated": "2024-03-29T00:00:00Z",
+    "dataLastUpdated": "2024-03-29T00:00:00Z"
+  },
+  {
+    "name": "Trust Her Clinic Reimbursement",
+    "description": "A password protected dashboard summarizing client appointment access for Trust Her program.",
+    "url": "https://cpal.shinyapps.io/trust-her-reimbursement/",
+    "pillar": "maternalHealth",
+    "buckets": {
+      "topic": ["maternalHealth"],
+      "audience": "internal",
+      "cadence": "monthly",
+      "geography": [""],
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/maternal-health-1-purple.jpg",
+    "toolCreated": "2024-03-15T00:00:00Z",
+    "toolLastUpdated": "2024-03-15T00:00:00Z",
+    "dataLastUpdated": "2024-03-15T00:00:00Z"
+  },
+  {
+    "name": "Vacant Land Owned by Religious Institutions in Dallas County",
+    "description": "A fact sheet diving into ownership of vacant land by religious institutions across Dallas County.",
+    "url": "https://childpovertyactionlab.github.io/vacant-church-land/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "internal",
+      "geography": ["county"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/housing-3-green-orange.jpg",
+    "toolCreated": "2024-03-15T00:00:00Z",
+    "toolLastUpdated": "2024-03-15T00:00:00Z",
+    "dataLastUpdated": "2024-03-15T00:00:00Z"
+  },
+  {
+    "name": "Publicly Owned Land in Dallas County",
+    "description": "Review of all publicly owned land in the City of Dallas by owner type. Intended use is to understand how much land owned by the City of Dallas is available for development.",
+    "url": "https://childpovertyactionlab.github.io/vacant-public-land/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "internal",
+      "geography": ["county"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/housing-3-red.jpg",
+    "toolCreated": "2024-03-01T00:00:00Z",
+    "toolLastUpdated": "2024-03-01T00:00:00Z",
+    "dataLastUpdated": "2024-03-01T00:00:00Z"
+  },
+  {
+    "name": "Homestead Exemptions in Dallas County",
+    "description": "This mapping tool allows users to explore the uptake of homestead exemptions for homeowners across Dallas County, and view metrics related to home exemption uptake for eligbile households.",
+    "url": "https://cpal.shinyapps.io/homestead-exemptions-dallas/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "internal",
+      "geography": ["censusTract"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/housing-1-blue.jpg",
+    "toolCreated": "2024-02-23T00:00:00Z",
+    "toolLastUpdated": "2024-02-23T00:00:00Z",
+    "dataLastUpdated": "2024-02-23T00:00:00Z"
+  },
+  {
+    "name": "Neighborhood Eviction Housing Profiles (All)",
+    "description": "A neighborhood fact sheet lookup tool that provides users with the ability to review identified housing and eviction metrics in neighborhoods across the City of Dallas.",
+    "url": "https://cpal.shinyapps.io/neighborhood-housing/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "external",
+      "geography": ["allGeos"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-green.jpg",
+    "toolCreated": "2024-02-09T00:00:00Z",
+    "toolLastUpdated": "2024-02-09T00:00:00Z",
+    "dataLastUpdated": "2024-02-09T00:00:00Z"
+  },
+  {
+    "name": "Neighborhood Eviction Housing Profiles (Zip Code)",
+    "description": "A neighborhood fact sheet lookup tool that provides users with the ability to review identified housing and eviction metrics in neighborhoods across the City of Dallas.",
+    "url": "https://cpal.shinyapps.io/neighborhood-housing/?geotype=Zip%20Code",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "external",
+      "geography": ["zipCode"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-green.jpg",
+    "toolCreated": "2024-02-09T00:00:00Z",
+    "toolLastUpdated": "2024-02-09T00:00:00Z",
+    "dataLastUpdated": "2024-02-09T00:00:00Z"
+  },
+  {
+    "name": "Neighborhood Eviction Housing Profiles (School Campus)",
+    "description": "A neighborhood fact sheet lookup tool that provides users with the ability to review identified housing and eviction metrics in neighborhoods across the City of Dallas.",
+    "url": "https://cpal.shinyapps.io/neighborhood-housing/?geotype=School%20Campus",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "external",
+      "geography": ["schoolCampus"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-green.jpg",
+    "toolCreated": "2024-02-09T00:00:00Z",
+    "toolLastUpdated": "2024-02-09T00:00:00Z",
+    "dataLastUpdated": "2024-02-09T00:00:00Z"
+  },
+  {
+    "name": "Neighborhood Eviction Housing Profiles (Neighborhood)",
+    "description": "A neighborhood fact sheet lookup tool that provides users with the ability to review identified housing and eviction metrics in neighborhoods across the City of Dallas.",
+    "url": "https://cpal.shinyapps.io/neighborhood-housing/?geotype=Neighborhood",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "external",
+      "geography": ["neighborhood"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-green.jpg",
+    "toolCreated": "2024-02-09T00:00:00Z",
+    "toolLastUpdated": "2024-02-09T00:00:00Z",
+    "dataLastUpdated": "2024-02-09T00:00:00Z"
+  },
+  {
+    "name": "Dallas Birth Rate Explorer",
+    "description": "The Dallas Birth Rate Explorer shows trends in teen pregnancy in Dallas, Texas.",
+    "url": "https://dallasbirthrates.org/",
+    "pillar": "maternalHealth",
+    "buckets": {
+      "topic": ["maternalHealth"],
+      "audience": "external",
+      "geography": ["zipCode"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/maternal-health-1-pink.jpg",
+    "toolCreated": "2024-02-01T00:00:00Z",
+    "toolLastUpdated": "2024-02-01T00:00:00Z",
+    "dataLastUpdated": "2024-02-01T00:00:00Z"
+  },
+  {
+    "name": "Exploring Teen Births in Dallas County Zip Codes",
+    "description": "This mapping tool allows users to explore the areas with the highest proportions of teen births across zip codes in Dallas County.",
+    "url": "https://cpal.shinyapps.io/births-explore-dallas/",
+    "pillar": "maternalHealth",
+    "buckets": {
+      "topic": ["maternalHealth"],
+      "audience": "internal",
+      "geography": ["zipCode"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/maternal-health-1-pink.jpg",
+    "toolCreated": "2024-01-26T00:00:00Z",
+    "toolLastUpdated": "2024-01-26T00:00:00Z",
+    "dataLastUpdated": "2024-01-26T00:00:00Z"
+  },
+  {
+    "name": "CPAL Internal Metrics Dashboard",
+    "description": "This shiny dashboard is an internal reference tool that can be used by CPAL team members to find organizational metrics aggregated from multiple data sources such as the American Community Survey and other administrative datasets across North Texas.",
+    "url": "https://cpal.shinyapps.io/internal-dashboard/",
+    "pillar": "wellResourcedNeighborhoods",
+    "buckets": {
+      "topic": ["wellResourcedNeighborhoods"],
+      "audience": "internal",
+      "geography": ["allGeos"],
+      "cadence": "yearly"
+    },
+    "image": "/images/directory-images/housing-2-orange.jpg",
+    "toolCreated": "2024-01-26T00:00:00Z",
+    "toolLastUpdated": "2024-01-26T00:00:00Z",
+    "dataLastUpdated": "2024-01-26T00:00:00Z"
+  },
+  {
+    "name": "Street Maintenance Projects in the City of Dallas",
+    "description": "A review of street maintenance projects being worked on in the City of Dallas across city council districts.",
+    "url": "https://childpovertyactionlab.github.io/street-maintenance/",
+    "pillar": "publicSafety",
+    "buckets": {
+      "topic": ["publicSafety"],
+      "audience": "external",
+      "status": "notUpdated",
+      "cadence": "",
+      "geography": [""]
+    },
+    "image": "/images/directory-images/safety-1-green.jpg",
+    "toolCreated": "2024-01-19T00:00:00Z",
+    "toolLastUpdated": "2024-01-19T00:00:00Z",
+    "dataLastUpdated": "2024-01-19T00:00:00Z"
+  },
+  {
+    "name": "Minority Owned Businesses in Dallas County",
+    "description": "A short-form fact sheet detailing the types of businesses owned by minority groups and their relative locations across Dallas County.",
+    "url": "https://childpovertyactionlab.github.io/minority-businesses/",
+    "pillar": "socialCapital",
+    "buckets": {
+      "topic": ["socialCapital"],
+      "audience": "external",
+      "geography": ["county"],
+      "status": "notUpdated",
+      "cadence": ""
+    },
+    "image": "/images/directory-images/housing-1-blue.jpg",
+    "toolCreated": "2024-01-12T00:00:00Z",
+    "toolLastUpdated": "2024-01-12T00:00:00Z",
+    "dataLastUpdated": "2024-01-12T00:00:00Z"
+  },
+  {
+    "name": "Exploring Poverty in Dallas",
+    "description": "This mapping tool allows users to explore the areas with the highest proportions of child poverty across the City of Dallas and pinpoint specific areas of the city with high need for relief.",
+    "url": "https://cpal.shinyapps.io/poverty-explore-dallas/",
+    "pillar": "poverty",
+    "buckets": {
+      "topic": ["poverty"],
+      "audience": "internal",
+      "geography": ["censusTract"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/housing-2-green.jpg",
+    "toolCreated": "2024-01-12T00:00:00Z",
+    "toolLastUpdated": "2024-01-12T00:00:00Z",
+    "dataLastUpdated": "2024-01-12T00:00:00Z"
+  },
+  {
+    "name": "Court Observers",
+    "description": "Court Observers is an external fact sheet serving as a link repository for students participating in the Dallas County Court Observation project. It provides students with essential information about their roles and responsibilities, along with relevant project details.",
+    "url": "https://childpovertyactionlab.github.io/court-observer/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "external",
+      "status": "notUpdated",
+      "cadence": "",
+      "geography": [""]
+    },
+    "image": "/images/directory-images/housing-3-red.jpg",
+    "toolCreated": "2024-01-05T00:00:00Z",
+    "toolLastUpdated": "2024-01-05T00:00:00Z",
+    "dataLastUpdated": "2024-01-05T00:00:00Z"
+  },
+  {
+    "name": "Justice40 in Dallas County",
+    "description": "A mapping report visualizing a number of Justice40 initiative metrics for Dallas County.",
+    "url": "https://childpovertyactionlab.github.io/justice40/",
+    "pillar": "equity",
+    "buckets": {
+      "topic": ["equity"],
+      "audience": "internal",
+      "geography": ["county"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-purple.jpg",
+    "toolCreated": "2023-12-15T00:00:00Z",
+    "toolLastUpdated": "2023-12-15T00:00:00Z",
+    "dataLastUpdated": "2023-12-15T00:00:00Z"
+  },
+  {
+    "name": "Neighborhood Safety Dashboard (All)",
+    "description": "A neighborhood centered dashboard using bcWorkshop neighborhoods where users can explore neighbohoods across the City of Dallas to learn about police incidents or 311 reports that have occurred.",
+    "url": "https://cpal.shinyapps.io/neighborhood-safety/",
+    "pillar": "publicSafety",
+    "buckets": {
+      "topic": ["publicSafety"],
+      "audience": "external",
+      "geography": ["allGeos"],
+      "cadence": "monthly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-red.jpg",
+    "toolCreated": "2023-12-08T00:00:00Z",
+    "toolLastUpdated": "2023-12-08T00:00:00Z",
+    "dataLastUpdated": "2023-12-08T00:00:00Z"
+  },
+  {
+    "name": "Neighborhood Safety Dashboard (Zip Code)",
+    "description": "A neighborhood centered dashboard using bcWorkshop neighborhoods where users can explore neighbohoods across the City of Dallas to learn about police incidents or 311 reports that have occurred.",
+    "url": "https://cpal.shinyapps.io/neighborhood-safety/?geotype=zcta",
+    "pillar": "publicSafety",
+    "buckets": {
+      "topic": ["publicSafety"],
+      "audience": "external",
+      "geography": ["zipCode"],
+      "cadence": "monthly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-red.jpg",
+    "toolCreated": "2023-12-08T00:00:00Z",
+    "toolLastUpdated": "2023-12-08T00:00:00Z",
+    "dataLastUpdated": "2023-12-08T00:00:00Z"
+  },
+  {
+    "name": "Neighborhood Safety Dashboard (School Campus)",
+    "description": "A neighborhood centered dashboard using bcWorkshop neighborhoods where users can explore neighbohoods across the City of Dallas to learn about police incidents or 311 reports that have occurred.",
+    "url": "https://cpal.shinyapps.io/neighborhood-safety/?geotype=campusSchool",
+    "pillar": "publicSafety",
+    "buckets": {
+      "topic": ["publicSafety"],
+      "audience": "external",
+      "geography": ["schoolCampus"],
+      "cadence": "monthly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-red.jpg",
+    "toolCreated": "2023-12-08T00:00:00Z",
+    "toolLastUpdated": "2023-12-08T00:00:00Z",
+    "dataLastUpdated": "2023-12-08T00:00:00Z"
+  },
+  {
+    "name": "Neighborhood Safety Dashboard (Neighborhood)",
+    "description": "A neighborhood centered dashboard using bcWorkshop neighborhoods where users can explore neighbohoods across the City of Dallas to learn about police incidents or 311 reports that have occurred.",
+    "url": "https://cpal.shinyapps.io/neighborhood-safety/?geotype=neighborhood",
+    "pillar": "publicSafety",
+    "buckets": {
+      "topic": ["publicSafety"],
+      "audience": "external",
+      "geography": ["neighborhood"],
+      "cadence": "monthly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/safety-1-red.jpg",
+    "toolCreated": "2023-12-08T00:00:00Z",
+    "toolLastUpdated": "2023-12-08T00:00:00Z",
+    "dataLastUpdated": "2023-12-08T00:00:00Z"
+  },
+  {
+    "name": "Child Poverty Changes Report",
+    "description": "A web report collating a number of city wide metrics important to organizational goals across all Child Poverty Action Lab domain areas. Currently focused on metrics related to Child Poverty.",
+    "url": "https://childpovertyactionlab.github.io/talking-points/",
+    "pillar": "poverty",
+    "buckets": {
+      "topic": ["poverty"],
+      "audience": "internal",
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/housing-2-green.jpg",
+    "toolCreated": "2023-12-01T00:00:00Z",
+    "toolLastUpdated": "2023-12-01T00:00:00Z",
+    "dataLastUpdated": "2023-12-01T00:00:00Z"
+  },
+  {
+    "name": "Dallas County Court Observation Report",
+    "description": "A web report visualizing eviction court case proceedings observed across Dallas County through efforts led by the Child Poverty Action Lab and aided by the SMU School of Law.",
+    "url": "https://childpovertyactionlab.github.io/eviction-court-observations/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "internal",
+      "cadence": "yearly",
+      "status": "notUpdated",
+      "geography": [""]
+    },
+    "image": "/images/directory-images/housing-2-red.jpg",
+    "toolCreated": "2023-12-01T00:00:00Z",
+    "toolLastUpdated": "2023-12-01T00:00:00Z",
+    "dataLastUpdated": "2023-12-01T00:00:00Z"
+  },
+  {
+    "name": "North Texas Small-Area Fair Market Rent",
+    "description": "Comparison of current Small-Area Fair Market rent from HUD against the average rents for apartment complexes in North Texas across various bedroom sizes.",
+    "url": "https://childpovertyactionlab.github.io/safmr/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "internal",
+      "geography": ["zipCode"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/housing-3-green-orange.jpg",
+    "toolCreated": "2023-12-01T00:00:00Z",
+    "toolLastUpdated": "2023-12-01T00:00:00Z",
+    "dataLastUpdated": "2023-12-01T00:00:00Z"
+  },
+  {
+    "name": "RAPID Survey Report",
+    "description": "A web report that is intended to be updated quarterly in order to visualize new survey responses from households participating in the RAPID survey. The households participating in the survey are the same throughout the course of the project, responses are intended to show how households views on topics change over time throughout the City of Dallas.",
+    "url": "https://childpovertyactionlab.github.io/rapid-survey-report/",
+    "pillar": "earlyDevelopment",
+    "buckets": {
+      "topic": ["earlyDevelopment"],
+      "audience": "internal",
+      "cadence": "quarterly",
+      "status": "notUpdated",
+      "geography": [""]
+    },
+    "image": "/images/directory-images/benefits-delivery-3.jpg",
+    "toolCreated": "2023-10-01T00:00:00Z",
+    "toolLastUpdated": "2023-10-01T00:00:00Z",
+    "dataLastUpdated": "2023-10-01T00:00:00Z"
+  },
+  {
+    "name": "Trust Her Clinic Finder",
+    "description": "The Trust Her Clinic Finder helps identify health centers and providers in Dallas County you can visit for family planning care like birth control and contraceptive counseling, or prenatal care if you're pregnant or trying to become pregnant.",
+    "url": "https://trustherclinicfinder.org/",
+    "pillar": "maternalHealth",
+    "buckets": {
+      "topic": ["maternalHealth"],
+      "audience": "external",
+      "cadence": "weekly",
+      "status": "notUpdated",
+      "geography": [""]
+    },
+    "image": "/images/directory-images/maternal-health-1-purple.jpg",
+    "toolCreated": "2023-09-01T00:00:00Z",
+    "toolLastUpdated": "2023-09-01T00:00:00Z",
+    "dataLastUpdated": "2023-09-01T00:00:00Z"
+  },
+  {
+    "name": "Dallas ISD Campus Housing Profiles",
+    "description": "This is a tool generated to give Dallas ISD information related to middle of the year moves and evictions in attendance zones for all school campuses.",
+    "url": "https://cpal.shinyapps.io/disd-profiles/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "external",
+      "geography": ["schoolCampus"],
+      "cadence": "yearly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/housing-3-green.jpg",
+    "toolCreated": "2023-07-01T00:00:00Z",
+    "toolLastUpdated": "2023-07-01T00:00:00Z",
+    "dataLastUpdated": "2023-07-01T00:00:00Z"
+  },
+  {
+    "name": "Afterschool Landscape Tool",
+    "description": "An analysis generated for Dallas Afterschool intended to aid them in understanding the current landscape of after school programming need relative to programs they currently offer.",
+    "url": "https://childpovertyactionlab.github.io/dallas-afterschool/",
+    "pillar": "wellResourcedNeighborhoods",
+    "buckets": {
+      "topic": ["wellResourcedNeighborhoods"],
+      "audience": "external",
+      "geography": ["censusTract"],
+      "status": "notUpdated",
+      "cadence": ""
+    },
+    "image": "/images/directory-images/safety-1-purple.jpg",
+    "toolCreated": "2023-06-01T00:00:00Z",
+    "toolLastUpdated": "2023-06-01T00:00:00Z",
+    "dataLastUpdated": "2023-06-01T00:00:00Z"
+  },
+  {
+    "name": "Community Displacement Tool",
+    "description": "Analysis conducted with the aid of the Charles Schwab Community Development and Investment Team in order to assess where the areas of highest risk for displacement of residents in Dallas County may be when viewed through the lens of property level changes such as evictions, property value changes, ownership changes, and new building permits across time.",
+    "url": "https://cpal.shinyapps.io/community-displacement/",
+    "pillar": "wellResourcedNeighborhoods",
+    "buckets": {
+      "topic": ["wellResourcedNeighborhoods"],
+      "audience": "external",
+      "geography": ["censusTract"],
+      "status": "notUpdated",
+      "cadence": ""
+    },
+    "image": "/images/directory-images/housing-2-red.jpg",
+    "toolCreated": "2023-03-01T00:00:00Z",
+    "toolLastUpdated": "2023-03-01T00:00:00Z",
+    "dataLastUpdated": "2023-03-01T00:00:00Z"
+  },
+  {
+    "name": "North Texas Evictions",
+    "description": "NTEP makes local eviction data accessible and actionable so that frontline providers, government and agency staff, and policymakers can activate upstream eviction solutions to keep families securely housed.",
+    "url": "https://northtexasevictions.org/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "external",
+      "geography": ["allGeos"],
+      "cadence": "weekly",
+      "status": "notUpdated"
+    },
+    "image": "/images/directory-images/housing-1-orange.jpg",
+    "toolCreated": "2022-03-01T00:00:00Z",
+    "toolLastUpdated": "2022-03-01T00:00:00Z",
+    "dataLastUpdated": "2022-03-01T00:00:00Z"
+  },
+  {
+    "name": "Community Resource Explorer",
+    "description": "The Community Resource Explorer is a data tool that reveals where assets and needs exist so individuals and institutions can have the greatest impact.",
+    "url": "https://dallasisd.resourceexplorer.org/",
+    "pillar": "housing",
+    "buckets": {
+      "topic": ["housing"],
+      "audience": "external",
+      "geography": ["schoolCampus"],
+      "status": "notUpdated",
+      "cadence": ""
+    },
+    "image": "/images/directory-images/housing-1-blue.jpg",
+    "toolCreated": "2020-09-01T00:00:00Z",
+    "toolLastUpdated": "2020-09-01T00:00:00Z",
+    "dataLastUpdated": "2020-09-01T00:00:00Z"
+  }
+]
