@@ -1,5 +1,5 @@
 .cardContainer {
-  width: 300px;
+  width: var(--card-width);
   height: 450px;
   perspective: 1000px;
   cursor: pointer;
@@ -248,7 +248,7 @@
 
 @media (max-width: 400px) {
   .cardContainer {
-    width: 280px;
+    width: var(--card-width);
     height: 420px;
   }
 
