@@ -20,6 +20,7 @@ const AdvancedSearchModal: React.FC<{
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [matchAllTags, setMatchAllTags] = useState<boolean>(false);
   const router = useRouter();
+  const [isMobile, setIsMobile] = useState(false);
 
   const toolNames = dataTools.map((tool) => tool.name).sort();
   const uniqueTags = Array.from(
@@ -47,6 +48,19 @@ const AdvancedSearchModal: React.FC<{
     router.push("/filter");
     onClose();
   };
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setIsMobile(window.innerWidth <= 768);
+
+      const handleResize = () => {
+        setIsMobile(window.innerWidth <= 768);
+      };
+
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
+    }
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -105,6 +119,7 @@ const AdvancedSearchModal: React.FC<{
           style={{ width: "100%" }}
           placeholder="Select tool names"
           onChange={setSelectedNames}
+          showSearch={!isMobile}
         >
           {toolNames
             .filter((name) => !selectedNames.includes(name))
@@ -122,6 +137,7 @@ const AdvancedSearchModal: React.FC<{
           style={{ width: "100%" }}
           placeholder="Select tags"
           onChange={setSelectedTags}
+          showSearch={!isMobile}
         >
           {uniqueTags
             .filter(({ key }) => !selectedTags.includes(key))

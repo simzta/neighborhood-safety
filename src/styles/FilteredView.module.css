@@ -17,22 +17,7 @@
   margin-top: 1rem;
   position: sticky;
   overflow-y: auto;
-  /* scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) transparent; */
 }
-
-/* .sidebar::-webkit-scrollbar {
-  width: 4px;
-}
-
-.sidebar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.sidebar::-webkit-scrollbar-thumb {
-  background-color: var(--color-primary);
-  border-radius: 4px;
-} */
 
 .tagList {
   display: flex;
@@ -43,8 +28,6 @@
 
 .content {
   flex: 1;
-  overflow-y: auto;
-  height: calc(100vh - 140px);
   margin-top: 1rem;
   padding-right: 1rem;
   padding-left: 1rem;
@@ -130,7 +113,7 @@
   .toggleButton {
     display: flex !important;
     position: fixed;
-    top: 5rem;
+    top: 5.4rem;
     left: 0.5rem;
     z-index: 9999;
     width: 35px;
@@ -170,27 +153,16 @@
     box-shadow: 4px 0 8px rgba(0, 95, 115, 0.3);
     padding-bottom: 20px;
     overflow-y: auto;
-    /* scrollbar-width: auto;
-    scrollbar-color: initial; */
   }
 
   .sidebar.open {
     transform: translateX(0);
   }
 
-  /* .sidebar::-webkit-scrollbar,
-  .sidebar::-webkit-scrollbar-track,
-  .sidebar::-webkit-scrollbar-thumb {
-    width: initial;
-    background: initial;
-    border-radius: initial;
-  } */
-
   .content {
     margin-left: 0;
     padding: 0.5rem;
     width: 100%;
-    height: calc(100vh - 98px - 20px);
     overflow-x: hidden;
   }
 
