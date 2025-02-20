@@ -150,7 +150,7 @@ export const useToolFilters = (initialTools: Tool[]): UseToolFiltersReturn => {
     setFilters((prev) => ({
       ...prev,
       [filterType]: Array.isArray(value)
-        ? value // If array passed, use it directly (for Select all/Clear all)
+        ? value
         : prev[filterType].includes(value as string)
         ? prev[filterType].filter((t) => t !== value)
         : [...prev[filterType], value],
