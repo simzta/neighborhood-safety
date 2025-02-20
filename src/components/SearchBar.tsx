@@ -98,8 +98,7 @@ const SearchBar: React.FC<{
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target as Node) &&
         inputRef.current &&
-        inputRef.current.input &&
-        inputRef.current.input.contains(event.target as Node)
+        !inputRef.current.input?.contains(event.target as Node)
       ) {
         setFilteredSuggestions([]);
       }
