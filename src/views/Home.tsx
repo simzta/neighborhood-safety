@@ -7,7 +7,7 @@ import styles from "../styles/Home.module.css";
 import dataTools from "../../data/tools_test.json";
 import AdvancedSearchModal from "../components/AdvancedSearchModal";
 import { useRouter } from "next/navigation";
-import { Button } from "antd";
+import { topicsDict } from "src/utils/translations";
 
 const Home: React.FC = () => {
   const [tools, setTools] = useState(dataTools);
@@ -32,19 +32,31 @@ const Home: React.FC = () => {
   }, [activeIndex, tools]);
 
   const handleSearch = (searchText: string) => {
-    if (
-      dataTools.some(
-        (tool) => tool.name.toLowerCase() === searchText.toLowerCase()
-      )
-    ) {
-      const filteredTools = dataTools.filter((tool) =>
-        tool.name.toLowerCase().includes(searchText.toLowerCase())
+    const topicKey =
+      Object.entries(topicsDict).find(
+        ([_, value]) => value.toLowerCase() === searchText.toLowerCase()
+      )?.[0] || searchText;
+
+    const query = new URLSearchParams({
+      names: "",
+      tags: topicKey,
+      matchAllTags: "false",
+    }).toString();
+
+    if (searchText) {
+      const filteredTools = dataTools.filter(
+        (tool) =>
+          tool.name.toLowerCase().includes(searchText.toLowerCase()) ||
+          tool.buckets.topic.some((topic) => {
+            const topicValue = topicsDict[topic as keyof typeof topicsDict];
+            return topicValue?.toLowerCase() === searchText.toLowerCase();
+          })
       );
       setTools(filteredTools);
-      router.push(`/results?search=${encodeURIComponent(searchText)}`);
+      router.push(`/results?${query}`);
     } else {
       setTools([]);
-      router.push(`/results?search=${encodeURIComponent(searchText)}`);
+      router.push(`/results?${query}`);
     }
   };
 
@@ -66,30 +78,26 @@ const Home: React.FC = () => {
       <main className={styles.homeMain}>
         <section className={styles.homeSection}>
           <h1 className={styles.homeTitle}>CPAL Directory</h1>
-          <div className={styles.homeSubtitle}>
+          <div className={styles.homeSubtitleSearchBar}>
             <div className={styles.searchContainer}>
-              <span>I am looking for tools related to</span>
-              <SearchBar onSearch={handleSearch} />
-              <Button
-                className={styles.advancedSearchButton}
-                onClick={() => setIsModalOpen(true)}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "var(--color-primary)";
-                  e.currentTarget.style.borderColor = "var(--color-primary)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "";
-                  e.currentTarget.style.borderColor = "";
-                }}
-              >
-                Advanced Search
-              </Button>
+              <div className={styles.searchContainerText}>
+                I am looking for tools related to
+              </div>
+              <SearchBar
+                onSearch={handleSearch}
+                onAdvancedSearch={() => setIsModalOpen(true)}
+              />
             </div>
           </div>
           <h2 className={styles.homeSubtitle}>Recently Updated Tools</h2>
           <div className="custom-carousel">
             {visibleTools.map((tool, index) => (
-              <div key={index} className="carousel-item active">
+              <div
+                key={index}
+                className={`${styles["carousel-item"]} carousel-animate ${
+                  index === activeIndex ? "active" : ""
+                }`}
+              >
                 <ToolCard
                   name={tool.name}
                   description={tool.description}
