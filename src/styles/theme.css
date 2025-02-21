@@ -68,7 +68,8 @@
   --section-padding: 2rem;
 
   /* Typography Sizes */
-  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-xs: 0.625rem; /* 10px */
+  --font-size-sm: 0.75rem; /* 12px */
   --font-size-base: 1rem; /* 16px */
   --font-size-lg: 1.125rem; /* 18px */
   --font-size-xl: 1.25rem; /* 20px */
@@ -80,6 +81,19 @@
   --grid-columns-desktop: 4;
   --grid-columns-tablet: 2;
   --grid-columns-mobile: 1;
+
+  /* Background gradients */
+  --gradient-background: radial-gradient(
+      circle at top right,
+      rgba(0, 48, 73, 0.8) -50%,
+      transparent 70%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(0, 24, 41, 0.9) -50%,
+      transparent 70%
+    ),
+    linear-gradient(150deg, #001829 0%, #003049 100%);
 }
 
 /* Base button styles */

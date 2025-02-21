@@ -105,6 +105,7 @@
   transform: translateZ(0);
   will-change: transform;
   text-align: left;
+  color: black;
 }
 
 .lastUpdated {

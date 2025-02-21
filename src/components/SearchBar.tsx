@@ -8,6 +8,7 @@ const SearchBar: React.FC<{
   onSearch: (value: string) => void;
   onAdvancedSearch: () => void;
 }> = ({ onSearch, onAdvancedSearch }) => {
+  const [isMobile, setIsMobile] = useState(false);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [currentText, setCurrentText] = useState("");
   const [filteredSuggestions, setFilteredSuggestions] = useState<string[]>([]);
@@ -22,6 +23,17 @@ const SearchBar: React.FC<{
   const suggestionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const inputContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
     const uniqueTopics = Array.from(
@@ -34,7 +46,12 @@ const SearchBar: React.FC<{
   }, []);
 
   useEffect(() => {
-    if (isAnimationActive && !isUserInteracting && suggestions.length > 0) {
+    if (
+      isAnimationActive &&
+      !isUserInteracting &&
+      suggestions.length > 0 &&
+      !isMobile
+    ) {
       const currentSuggestion = suggestions[currentSuggestionIndex];
 
       if (!isDeleting && charIndex < currentSuggestion.length) {
@@ -71,6 +88,7 @@ const SearchBar: React.FC<{
     isAnimationActive,
     isUserInteracting,
     suggestions,
+    isMobile,
   ]);
 
   useEffect(() => {
@@ -172,42 +190,48 @@ const SearchBar: React.FC<{
 
   return (
     <div className={styles.searchContainer}>
-      <Input
-        ref={inputRef}
-        className={styles.inputField}
-        placeholder="Search for tags..."
-        value={currentText}
-        onChange={handleChange}
-        onKeyDown={handleKeyPress}
-        onFocus={handleFocus}
-      />
-      {filteredSuggestions.length > 0 && isUserInteracting && (
-        <div ref={dropdownRef} className={styles.dropdown}>
-          {filteredSuggestions.map((suggestion, index) => (
-            <div
-              key={index}
-              ref={(el) => setSuggestionRef(index, el)}
-              onClick={() => {
-                setCurrentText("");
-                setFilteredSuggestions([]);
-                inputRef.current?.focus();
-                handleSearch(suggestion);
-              }}
-              className={`${styles.suggestionItem} ${
-                activeIndex === index ? styles.suggestionItemActive : ""
-              }`}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.backgroundColor = "#f5f5f5")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.backgroundColor = "#fff")
-              }
-            >
-              {suggestion}
-            </div>
-          ))}
-        </div>
-      )}
+      <div className={styles.inputContainer} ref={inputContainerRef}>
+        <Input
+          ref={inputRef}
+          className={styles.inputField}
+          placeholder={isMobile ? "Search for tool topics..." : ""}
+          value={currentText}
+          onChange={handleChange}
+          onKeyDown={handleKeyPress}
+          onFocus={handleFocus}
+        />
+        {filteredSuggestions.length > 0 && isUserInteracting && (
+          <div
+            ref={dropdownRef}
+            className={styles.dropdown}
+            style={{ width: inputRef.current?.input?.offsetWidth || "100%" }}
+          >
+            {filteredSuggestions.map((suggestion, index) => (
+              <div
+                key={index}
+                ref={(el) => setSuggestionRef(index, el)}
+                onClick={() => {
+                  setCurrentText("");
+                  setFilteredSuggestions([]);
+                  inputRef.current?.focus();
+                  handleSearch(suggestion);
+                }}
+                className={`${styles.suggestionItem} ${
+                  activeIndex === index ? styles.suggestionItemActive : ""
+                }`}
+                onMouseEnter={(e) =>
+                  (e.currentTarget.style.backgroundColor = "#f5f5f5")
+                }
+                onMouseLeave={(e) =>
+                  (e.currentTarget.style.backgroundColor = "#fff")
+                }
+              >
+                {suggestion}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
       <div className={styles.buttonGroup}>
         <Button
           type="primary"

@@ -108,7 +108,11 @@ const FilteredView = (): JSX.Element => {
   };
 
   return (
-    <div className={styles.container}>
+    <div
+      className={`${styles.container} ${
+        isSidebarOpen ? styles.sidebarOpen : ""
+      }`}
+    >
       <button
         className={`${styles.toggleButton} ${
           isSidebarOpen ? styles.sidebarOpen : ""
@@ -116,7 +120,7 @@ const FilteredView = (): JSX.Element => {
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
         aria-label="Toggle filters"
       >
-        {isSidebarOpen ? "×" : "☰"}
+        {isSidebarOpen ? "×" : "›"}
       </button>
 
       <div
@@ -133,14 +137,13 @@ const FilteredView = (): JSX.Element => {
           }}
         >
           Topics
-          <div>
+          <div className={styles.selectAllClearAllContainer}>
             <Button
               type="link"
               onClick={() =>
                 handleFilterChange(Object.keys(counts.topics), "topics")
               }
               className={styles.selectAllClearAllText}
-              style={{ marginRight: "8px" }}
             >
               Select all
             </Button>
@@ -245,20 +248,22 @@ const FilteredView = (): JSX.Element => {
         </div>
 
         <h3>Show Tools Updated Within:</h3>
-        <Radio.Group
-          className="filtered-view-radio"
-          onChange={(e) =>
-            handleUpdateThresholdChange(
-              e.target.value as FilterState["updateThreshold"]
-            )
-          }
-          value={filters.updateThreshold}
-        >
-          <Radio.Button value="all">All Time</Radio.Button>
-          <Radio.Button value="6months">6 Months</Radio.Button>
-          <Radio.Button value="1year">1 Year</Radio.Button>
-          <Radio.Button value="2years">2 Years</Radio.Button>
-        </Radio.Group>
+        <div className={styles.tagList}>
+          <Radio.Group
+            className="filtered-view-radio"
+            onChange={(e) =>
+              handleUpdateThresholdChange(
+                e.target.value as FilterState["updateThreshold"]
+              )
+            }
+            value={filters.updateThreshold}
+          >
+            <Radio.Button value="all">All Time</Radio.Button>
+            <Radio.Button value="6months">6 Months</Radio.Button>
+            <Radio.Button value="1year">1 Year</Radio.Button>
+            <Radio.Button value="2years">2 Years</Radio.Button>
+          </Radio.Group>
+        </div>
 
         <Button
           type="default"

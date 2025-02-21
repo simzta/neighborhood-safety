@@ -12,6 +12,7 @@ import { topicsDict } from "src/utils/translations";
 const Home: React.FC = () => {
   const [tools, setTools] = useState(dataTools);
   const [visibleTools, setVisibleTools] = useState(tools.slice(0, 4));
+  const [randomTools, setRandomTools] = useState(tools.slice(0, 4));
   const [activeIndex, setActiveIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const router = useRouter();
@@ -30,6 +31,11 @@ const Home: React.FC = () => {
     ];
     setVisibleTools(newVisibleTools);
   }, [activeIndex, tools]);
+
+  useEffect(() => {
+    const shuffledTools = [...tools].sort(() => Math.random() - 0.5);
+    setRandomTools(shuffledTools.slice(0, 4));
+  }, [tools]);
 
   const handleSearch = (searchText: string) => {
     const topicKey =
@@ -89,8 +95,28 @@ const Home: React.FC = () => {
               />
             </div>
           </div>
-          <h2 className={styles.homeSubtitle}>Recently Updated Tools</h2>
           <div className="custom-carousel">
+            <h2 className={styles.homeSubtitle}>Featured Tools:</h2>
+            {randomTools.map((tool, index) => (
+              <div
+                key={index}
+                className={`${styles["carousel-item"]} carousel-animate ${
+                  index === activeIndex ? "active" : ""
+                }`}
+              >
+                <ToolCard
+                  name={tool.name}
+                  description={tool.description}
+                  image={tool.image}
+                  toolLastUpdated={tool.toolLastUpdated}
+                  url={tool.url}
+                  tags={tool.buckets.topic}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="custom-carousel">
+            <h2 className={styles.homeSubtitle}>Recently Updated Tools:</h2>
             {visibleTools.map((tool, index) => (
               <div
                 key={index}

@@ -3,27 +3,83 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  z-index: 9999;
+}
+
+.inputContainer {
+  position: relative;
+  flex: 1;
+}
+
+.inputField {
+  width: var(--input-width);
+  position: relative;
+  z-index: 9999;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 8px;
+  position: relative;
+  z-index: 9998;
+}
+
+.searchButton {
+  margin-left: 8px;
+  margin-right: 4px;
+  background-color: var(--color-primary);
+  box-shadow: none;
+}
+
+.searchButton:hover {
+  background-color: var(--color-secondary);
 }
 
 @media (max-width: 768px) {
   .searchContainer {
     flex-direction: column;
     align-items: stretch;
+    width: 100%;
+    gap: 12px;
+    padding: 0;
   }
 
-  .buttonGroup {
-    margin-top: 8px;
-    display: flex;
-    justify-content: center;
+  .inputContainer {
+    width: 100%;
   }
 
   .inputField {
     width: 100%;
+    height: 44px;
+    font-size: 16px;
   }
-}
 
-.inputField {
-  width: var(--input-width);
+  .dropdown {
+    width: 100%;
+    top: calc(100% - 1px);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  }
+
+  .buttonGroup {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  .searchButton {
+    margin-left: 0;
+  }
+
+  .searchButton,
+  .advancedSearchButton {
+    flex: 0 1 auto;
+    min-width: 120px;
+    height: 40px;
+  }
 }
 
 .dropdown {
@@ -31,21 +87,23 @@
   top: 100%;
   left: 0;
   width: var(--input-width);
-  background-color: var(--color-background);
-  box-shadow: var(--shadow-sm);
-  z-index: var(--z-tooltip);
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
   max-height: var(--dropdown-max-height);
   overflow-y: auto;
   border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .suggestionItem {
-  padding: 6px 12px;
+  padding: 8px 12px;
   cursor: pointer;
   border-bottom: 1px solid #f0f0f0;
-  background-color: var(--color-background);
+  background-color: white;
   font-size: var(--font-size-sm);
   transition: background-color 0.2s ease;
+  color: var(--color-text);
 }
 
 .suggestionItem:hover {
@@ -54,14 +112,4 @@
 
 .suggestionItemActive {
   background-color: #e6f7ff;
-}
-
-.searchButton {
-  margin-left: 8px;
-  margin-right: 4px;
-}
-
-.buttonGroup {
-  display: flex;
-  gap: 8px;
 }

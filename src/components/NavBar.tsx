@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import logo from "public/images/logo-cpal-white.svg";
 import styles from "../styles/NavBar.module.css";
@@ -8,15 +8,16 @@ import styles from "../styles/NavBar.module.css";
 const NavBar: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hasShadow, setHasShadow] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const links = [
     { href: "/", label: "Home" },
     { href: "https://childpovertyactionlab.org/", label: "About" },
     { href: "https://github.com/childpovertyactionlab/", label: "Resources" },
-    {
-      href: "https://childpovertyactionlab.github.io/cpaldirectory/#:~:text=For%20any%20other%20questions%2C%20please%20contact%20our%20team%20at%20(analytics%40childpovertyactionlab.org).",
-      label: "Contact",
-    },
+    // {
+    //   href: "https://childpovertyactionlab.github.io/cpaldirectory/#:~:text=For%20any%20other%20questions%2C%20please%20contact%20our%20team%20at%20(analytics%40childpovertyactionlab.org).",
+    //   label: "Contact",
+    // },
   ];
 
   const toggleMenu = () => {
@@ -24,6 +25,12 @@ const NavBar: React.FC = () => {
   };
 
   useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+
     const handleResize = () => {
       if (window.innerWidth > 1024) {
         setMenuOpen(false);
@@ -34,11 +41,13 @@ const NavBar: React.FC = () => {
       setHasShadow(window.scrollY > 0);
     };
 
+    document.addEventListener("mousedown", handleClickOutside);
     window.addEventListener("resize", handleResize);
     window.addEventListener("scroll", handleScroll);
     handleResize();
 
     return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("scroll", handleScroll);
     };
@@ -46,7 +55,7 @@ const NavBar: React.FC = () => {
 
   return (
     <nav className={`${styles.nav} ${hasShadow ? styles.shadow : ""}`}>
-      <div className={styles.navContainer}>
+      <div className={styles.navContainer} ref={menuRef}>
         <div className={styles.logoContainer}>
           <a href="/">
             <Image src={logo} alt="CPAL Logo" width={50} height={50} />
@@ -54,7 +63,12 @@ const NavBar: React.FC = () => {
           <span className={styles.logoText}>CHILD POVERTY ACTION LAB</span>
         </div>
 
-        <div className={styles.hamburger} onClick={toggleMenu}>
+        <div
+          className={`${styles.hamburger} ${
+            menuOpen ? styles.hamburgerOpen : ""
+          }`}
+          onClick={toggleMenu}
+        >
           <div></div>
           <div></div>
           <div></div>

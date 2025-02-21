@@ -1,14 +1,19 @@
 .footer {
-  background-color: var(--color-background);
   width: 100%;
-  padding: 0.5rem 1rem;
-  position: relative;
-  transition: box-shadow 0.3s ease;
-}
-
-.shadow {
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
-  border-top: 1px solid #ddd;
+  padding: 1rem;
+  flex-shrink: 0;
+  background: radial-gradient(
+      circle at top right,
+      rgba(0, 48, 73, 0.8) -50%,
+      transparent 70%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(0, 24, 41, 0.9) -50%,
+      transparent 70%
+    ),
+    linear-gradient(150deg, #001829 0%, #003049 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footerContainer {
@@ -17,12 +22,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: var(--footer-height);
+  min-height: var(--footer-height);
 }
 
 .footerText {
-  color: var(--color-primary);
-  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
   text-align: center;
   margin: 0;
 }

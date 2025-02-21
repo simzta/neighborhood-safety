@@ -131,11 +131,11 @@ const AdvancedSearchModal: React.FC<{
         </Select>
       </div>
       <div className={styles.selectContainer}>
-        <h3 className={styles.tags}>Tags</h3>
+        <h3 className={styles.tags}>Topics</h3>
         <Select
           mode="multiple"
           style={{ width: "100%" }}
-          placeholder="Select tags"
+          placeholder="Select topics"
           onChange={setSelectedTags}
           showSearch={!isMobile}
         >
