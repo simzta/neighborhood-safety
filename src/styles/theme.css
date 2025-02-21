@@ -96,7 +96,8 @@
     linear-gradient(150deg, #001829 0%, #003049 100%);
 }
 
-/* Base button styles */
+/* Base button styles - use these through for component consistency */
+/* TODO - keep adding more styles for all components needed */
 .btn {
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);

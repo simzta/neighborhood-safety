@@ -19,20 +19,48 @@
 
 .buttonGroup {
   display: flex;
-  gap: 8px;
+  gap: 4px;
   position: relative;
   z-index: 9998;
 }
 
 .searchButton {
   margin-left: 8px;
-  margin-right: 4px;
   background-color: var(--color-primary);
   box-shadow: none;
 }
 
 .searchButton:hover {
   background-color: var(--color-secondary);
+}
+
+.dropdownButton {
+  height: 32px;
+  width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 0;
+  color: var(--color-text-light);
+  transition: all 0.3s ease;
+}
+
+.dropdownButton :global(.anticon) {
+  transition: transform 0.3s ease;
+}
+
+.dropdownButton.dropdownOpen :global(.anticon) {
+  transform: rotate(90deg);
+}
+
+.dropdownButton:hover {
+  background-color: var(--color-background-hover);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
 }
 
 @media (max-width: 768px) {
@@ -54,13 +82,6 @@
     font-size: 16px;
   }
 
-  .dropdown {
-    width: 100%;
-    top: calc(100% - 1px);
-    border-top: none;
-    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-  }
-
   .buttonGroup {
     display: flex;
     gap: 8px;
@@ -80,36 +101,9 @@
     min-width: 120px;
     height: 40px;
   }
-}
 
-.dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: var(--input-width);
-  background-color: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  z-index: 9999;
-  max-height: var(--dropdown-max-height);
-  overflow-y: auto;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.suggestionItem {
-  padding: 8px 12px;
-  cursor: pointer;
-  border-bottom: 1px solid #f0f0f0;
-  background-color: white;
-  font-size: var(--font-size-sm);
-  transition: background-color 0.2s ease;
-  color: var(--color-text);
-}
-
-.suggestionItem:hover {
-  background-color: #f5f5f5;
-}
-
-.suggestionItemActive {
-  background-color: #e6f7ff;
+  .dropdownButton {
+    height: 40px;
+    width: 40px;
+  }
 }

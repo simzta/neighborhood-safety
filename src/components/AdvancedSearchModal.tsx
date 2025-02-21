@@ -78,6 +78,7 @@ const AdvancedSearchModal: React.FC<{
 
   return (
     <Modal
+      className={styles.advancedSearchModal}
       title="Advanced Search"
       open={isOpen}
       onCancel={onClose}

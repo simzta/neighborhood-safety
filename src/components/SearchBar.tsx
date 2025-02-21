@@ -1,27 +1,28 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Button, Input, InputRef } from "antd";
+import { Button, Input, InputRef, Dropdown } from "antd";
+import { RightOutlined } from "@ant-design/icons";
 import dataTools from "../../data/tools_test.json";
 import styles from "../styles/SearchBar.module.css";
 import { topicsDict } from "src/utils/translations";
+import { useRouter } from "next/navigation";
 
 const SearchBar: React.FC<{
-  onSearch: (value: string) => void;
+  onSearch: (results: any[]) => void;
   onAdvancedSearch: () => void;
 }> = ({ onSearch, onAdvancedSearch }) => {
+  const router = useRouter();
   const [isMobile, setIsMobile] = useState(false);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [currentText, setCurrentText] = useState("");
-  const [filteredSuggestions, setFilteredSuggestions] = useState<string[]>([]);
-  const [activeIndex, setActiveIndex] = useState<number>(-1);
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isAnimationActive, setIsAnimationActive] = useState(true);
   const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0);
   const [isUserInteracting, setIsUserInteracting] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const inputRef = useRef<InputRef>(null);
-  const suggestionRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const inputContainerRef = useRef<HTMLDivElement>(null);
 
@@ -91,43 +92,6 @@ const SearchBar: React.FC<{
     isMobile,
   ]);
 
-  useEffect(() => {
-    if (currentText && isUserInteracting) {
-      const filtered = suggestions.filter((suggestion) =>
-        suggestion.toLowerCase().includes(currentText.toLowerCase())
-      );
-      setFilteredSuggestions(filtered);
-      setActiveIndex(-1);
-
-      if (
-        filtered.length === 1 &&
-        filtered[0].toLowerCase() === currentText.toLowerCase()
-      ) {
-        setFilteredSuggestions([]);
-      }
-    } else {
-      setFilteredSuggestions([]);
-    }
-  }, [currentText, isUserInteracting, suggestions]);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node) &&
-        inputRef.current &&
-        !inputRef.current.input?.contains(event.target as Node)
-      ) {
-        setFilteredSuggestions([]);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
-
   const handleFocus = () => {
     setCurrentText("");
     setIsAnimationActive(false);
@@ -145,48 +109,73 @@ const SearchBar: React.FC<{
     setIsUserInteracting(true);
   };
 
-  const handleSearch = (searchTerm: string) => {
-    onSearch(searchTerm);
+  const performSemanticSearch = async (searchText: string) => {
+    try {
+      const response = await fetch("/api/semantic-search", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          searchText,
+          threshold: 0.3,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Search failed");
+      const data = await response.json();
+      console.log("API Response data:", data);
+      return data.results || [];
+    } catch (error) {
+      console.error("Semantic search error:", error);
+      return dataTools.filter(
+        (tool: any) =>
+          tool.name.toLowerCase().includes(searchText.toLowerCase()) ||
+          tool.buckets.topic.some((topic: string) =>
+            topic.toLowerCase().includes(searchText.toLowerCase())
+          )
+      );
+    }
+  };
+
+  const handleSearch = async (searchTerm: string) => {
+    if (searchTerm) {
+      setIsSearching(true);
+      try {
+        const results = await performSemanticSearch(searchTerm);
+        onSearch(results);
+      } catch (error) {
+        console.error("Search failed:", error);
+        onSearch([]);
+      } finally {
+        setIsSearching(false);
+      }
+    }
     setCurrentText("");
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
-      if (activeIndex >= 0 && filteredSuggestions.length > 0) {
-        const selectedSuggestion = filteredSuggestions[activeIndex];
-        setCurrentText("");
-        setFilteredSuggestions([]);
-        handleSearch(selectedSuggestion);
-      } else {
-        handleSearch(currentText);
-      }
-    }
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActiveIndex((prevIndex) =>
-        prevIndex < filteredSuggestions.length - 1 ? prevIndex + 1 : 0
-      );
-    }
-    if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActiveIndex((prevIndex) =>
-        prevIndex > 0 ? prevIndex - 1 : filteredSuggestions.length - 1
-      );
+      handleSearch(currentText);
     }
   };
 
-  const setSuggestionRef = (index: number, el: HTMLDivElement | null) => {
-    suggestionRefs.current[index] = el;
+  const handleShowAll = () => {
+    router.push("/results?showAll=true");
   };
 
-  useEffect(() => {
-    if (activeIndex >= 0 && suggestionRefs.current[activeIndex]) {
-      suggestionRefs.current[activeIndex]?.scrollIntoView({
-        block: "nearest",
-        behavior: "smooth",
-      });
-    }
-  }, [activeIndex]);
+  const dropdownItems = [
+    {
+      key: "advanced",
+      label: "Advanced Search",
+      onClick: onAdvancedSearch,
+    },
+    {
+      key: "showAll",
+      label: "Show All Tools",
+      onClick: handleShowAll,
+    },
+  ];
 
   return (
     <div className={styles.searchContainer}>
@@ -200,53 +189,30 @@ const SearchBar: React.FC<{
           onKeyDown={handleKeyPress}
           onFocus={handleFocus}
         />
-        {filteredSuggestions.length > 0 && isUserInteracting && (
-          <div
-            ref={dropdownRef}
-            className={styles.dropdown}
-            style={{ width: inputRef.current?.input?.offsetWidth || "100%" }}
-          >
-            {filteredSuggestions.map((suggestion, index) => (
-              <div
-                key={index}
-                ref={(el) => setSuggestionRef(index, el)}
-                onClick={() => {
-                  setCurrentText("");
-                  setFilteredSuggestions([]);
-                  inputRef.current?.focus();
-                  handleSearch(suggestion);
-                }}
-                className={`${styles.suggestionItem} ${
-                  activeIndex === index ? styles.suggestionItemActive : ""
-                }`}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.backgroundColor = "#f5f5f5")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.backgroundColor = "#fff")
-                }
-              >
-                {suggestion}
-              </div>
-            ))}
-          </div>
-        )}
       </div>
       <div className={styles.buttonGroup}>
         <Button
           type="primary"
           onClick={() => handleSearch(currentText)}
           className={styles.searchButton}
+          loading={isSearching}
         >
           Search
         </Button>
-        <Button
-          type="default"
-          onClick={onAdvancedSearch}
-          className={styles.advancedSearchButton}
+        <Dropdown
+          menu={{ items: dropdownItems }}
+          placement="bottomRight"
+          trigger={["click"]}
+          onOpenChange={setDropdownOpen}
         >
-          Advanced Search
-        </Button>
+          <Button
+            type="primary"
+            className={`${styles.dropdownButton} ${
+              dropdownOpen ? styles.dropdownOpen : ""
+            }`}
+            icon={<RightOutlined />}
+          />
+        </Dropdown>
       </div>
     </div>
   );

@@ -37,33 +37,22 @@ const Home: React.FC = () => {
     setRandomTools(shuffledTools.slice(0, 4));
   }, [tools]);
 
-  const handleSearch = (searchText: string) => {
-    const topicKey =
-      Object.entries(topicsDict).find(
-        ([_, value]) => value.toLowerCase() === searchText.toLowerCase()
-      )?.[0] || searchText;
-
-    const query = new URLSearchParams({
-      names: "",
-      tags: topicKey,
-      matchAllTags: "false",
-    }).toString();
-
-    if (searchText) {
-      const filteredTools = dataTools.filter(
-        (tool) =>
-          tool.name.toLowerCase().includes(searchText.toLowerCase()) ||
-          tool.buckets.topic.some((topic) => {
-            const topicValue = topicsDict[topic as keyof typeof topicsDict];
-            return topicValue?.toLowerCase() === searchText.toLowerCase();
-          })
-      );
-      setTools(filteredTools);
-      router.push(`/results?${query}`);
-    } else {
+  const handleSearch = (searchResults: any[]) => {
+    if (!searchResults || searchResults.length === 0) {
       setTools([]);
-      router.push(`/results?${query}`);
+      router.push("/results");
+      return;
     }
+
+    const toolNames = searchResults.map((tool) => tool.name).join(",");
+
+    const queryParams = new URLSearchParams({
+      names: toolNames,
+      matchAllTags: "false",
+    });
+
+    setTools(searchResults);
+    router.push(`/results?${queryParams.toString()}`);
   };
 
   const handleAdvancedSearch = (

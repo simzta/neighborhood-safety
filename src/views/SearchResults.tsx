@@ -12,6 +12,7 @@ const SearchResults: React.FC = () => {
   const namesParam = searchParams.get("names");
   const tagsParam = searchParams.get("tags");
   const matchAllTagsParam = searchParams.get("matchAllTags") === "true";
+  const showAll = searchParams.get("showAll") === "true";
 
   const names = namesParam ? namesParam.split(",") : [];
   const tags = tagsParam ? tagsParam.split(",") : [];
@@ -40,20 +41,25 @@ const SearchResults: React.FC = () => {
       )
     : [];
 
-  const filteredTools =
-    names.length === 0 && tags.length === 0 && !searchQuery
-      ? dataTools
-      : Array.from(
-          new Set([
-            ...nameFilteredTools,
-            ...tagFilteredTools,
-            ...searchFilteredTools,
-          ])
-        );
+  let filteredTools: typeof dataTools = [];
+
+  if (showAll) {
+    filteredTools = dataTools;
+  } else if (names.length > 0 || tags.length > 0 || searchQuery) {
+    filteredTools = Array.from(
+      new Set([
+        ...nameFilteredTools,
+        ...tagFilteredTools,
+        ...searchFilteredTools,
+      ])
+    );
+  }
 
   return (
     <div className={styles.resultsContainer}>
-      <h1 className={styles.resultsTitle}>Search Results</h1>
+      <h1 className={styles.resultsTitle}>
+        {showAll ? "All Tools" : "Search Results"}
+      </h1>
       <div className={styles.gridContainer}>
         {filteredTools.length > 0 ? (
           filteredTools.map((tool, index) => (
