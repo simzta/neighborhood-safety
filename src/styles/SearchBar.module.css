@@ -34,6 +34,14 @@
   background-color: var(--color-secondary);
 }
 
+.searchButton:disabled,
+.searchButton[disabled] {
+  background: var(--color-primary) !important;
+  color: var(--color-text-light) !important;
+  cursor: not-allowed;
+  border-color: transparent !important;
+}
+
 .dropdownButton {
   height: 32px;
   width: 32px;

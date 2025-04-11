@@ -61,7 +61,7 @@
   text-align: left;
   align-self: flex-start;
   width: 100%;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
 }
 
 .homeSubtitleSearchBar {
@@ -166,7 +166,7 @@
   }
 
   .homeSubtitle {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     margin: 0 0 0 3rem;
   }
 
@@ -198,8 +198,8 @@
   }
 
   .homeSubtitle {
-    font-size: 1.25rem;
     margin: 0 0 0 1.5rem;
+    font-size: 1rem;
   }
 
   .searchContainer {
@@ -215,7 +215,7 @@
 
   .homeSubtitleSearchBar {
     padding: 1.5rem;
-    margin: 1rem auto;
+    margin: 3rem auto 1rem auto;
     width: 100%;
     max-width: 100%;
     transform: none;

@@ -7,7 +7,6 @@ import styles from "../styles/Home.module.css";
 import dataTools from "../../data/tools_test.json";
 import AdvancedSearchModal from "../components/AdvancedSearchModal";
 import { useRouter } from "next/navigation";
-import { topicsDict } from "src/utils/translations";
 
 const Home: React.FC = () => {
   const [tools, setTools] = useState(dataTools);
@@ -72,7 +71,7 @@ const Home: React.FC = () => {
     <div className={styles.homeContainer}>
       <main className={styles.homeMain}>
         <section className={styles.homeSection}>
-          <h1 className={styles.homeTitle}>CPAL Directory</h1>
+          {/* <h1 className={styles.homeTitle}>CPAL Directory</h1> */}
           <div className={styles.homeSubtitleSearchBar}>
             <div className={styles.searchContainer}>
               <div className={styles.searchContainerText}>
@@ -85,7 +84,7 @@ const Home: React.FC = () => {
             </div>
           </div>
           <div className="custom-carousel">
-            <h2 className={styles.homeSubtitle}>Featured Tools:</h2>
+            <h3 className={styles.homeSubtitle}>Featured Tools:</h3>
             {randomTools.map((tool, index) => (
               <div
                 key={index}
@@ -105,7 +104,7 @@ const Home: React.FC = () => {
             ))}
           </div>
           <div className="custom-carousel">
-            <h2 className={styles.homeSubtitle}>Recently Updated Tools:</h2>
+            <h3 className={styles.homeSubtitle}>Recently Updated Tools:</h3>
             {visibleTools.map((tool, index) => (
               <div
                 key={index}

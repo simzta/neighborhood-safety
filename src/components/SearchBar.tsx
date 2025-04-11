@@ -196,6 +196,7 @@ const SearchBar: React.FC<{
           onClick={() => handleSearch(currentText)}
           className={styles.searchButton}
           loading={isSearching}
+          disabled={!currentText.trim()}
         >
           Search
         </Button>

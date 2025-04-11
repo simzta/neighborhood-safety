@@ -326,9 +326,10 @@
   color: white;
 }
 
+/* this interacts with global css line 231 */
 .sidebar :global(.ant-radio-button-wrapper-checked) {
-  background: var(--color-secondary) !important;
-  border-color: var(--color-secondary) !important;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
   color: white !important;
 }
 
@@ -336,7 +337,6 @@
   background-color: var(--color-secondary) !important;
 }
 
-/* Custom checkbox styling with better contrast */
 .sidebar :global(.ant-checkbox-wrapper) {
   color: #ffffff;
 }

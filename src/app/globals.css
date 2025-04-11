@@ -56,6 +56,13 @@ h2 {
   text-align: center;
 }
 
+/* h3 {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-secondary);
+  text-align: center;
+} */
+
 /* Utility classes */
 .text-xl {
   font-size: 1.25rem;
@@ -100,7 +107,8 @@ h2 {
 
 @media (max-width: 768px) {
   .custom-carousel {
-    padding: 0 1rem;
+    padding: 1rem 1rem 0 1rem;
+    margin-bottom: 2rem;
   }
 
   .section {
@@ -131,6 +139,13 @@ h2 {
 .btn:hover {
   background-color: var(--color-secondary);
   transform: scale(1.05);
+}
+
+.btn:disabled {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 a:hover {
@@ -220,6 +235,8 @@ a:hover {
   display: none !important;
 }
 
+/* this interacts with filtered view module css line 329 */
+/* need to consolidate these styles */
 .filtered-view-radio .ant-radio-button-wrapper-checked {
   background: var(--color-primary) !important;
   color: white !important;

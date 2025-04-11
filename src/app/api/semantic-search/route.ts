@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import dataTools from "../../../../data/tools_test.json";
-import { topicsDict } from "src/utils/translations";
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -13,48 +12,19 @@ function findDirectMatches(searchText: string, tools: any[]) {
   const normalizedSearch = searchText.toLowerCase();
   return tools.filter((tool) => {
     const nameMatch = tool.name.toLowerCase().includes(normalizedSearch);
-
     const topicMatch = tool.buckets?.topic?.some((topic: string) =>
       topic.toLowerCase().includes(normalizedSearch)
     );
-
     const descriptionMatch = tool.description
       ?.toLowerCase()
       .includes(normalizedSearch);
-
-    console.log(
-      `Tool: ${tool.name}, Name Match: ${nameMatch}, Topic Match: ${topicMatch}, Description Match: ${descriptionMatch}`
-    );
     return nameMatch || topicMatch || descriptionMatch;
   });
-}
-
-function levenshteinDistance(str1: string, str2: string): number {
-  const track = Array(str2.length + 1)
-    .fill(null)
-    .map(() => Array(str1.length + 1).fill(null));
-
-  for (let i = 0; i <= str1.length; i++) track[0][i] = i;
-  for (let j = 0; j <= str2.length; j++) track[j][0] = j;
-
-  for (let j = 1; j <= str2.length; j++) {
-    for (let i = 1; i <= str1.length; i++) {
-      const indicator = str1[i - 1] === str2[j - 1] ? 0 : 1;
-      track[j][i] = Math.min(
-        track[j][i - 1] + 1,
-        track[j - 1][i] + 1,
-        track[j - 1][i - 1] + indicator
-      );
-    }
-  }
-
-  return track[str2.length][str1.length];
 }
 
 export async function POST(req: Request) {
   try {
     const { searchText } = await req.json();
-    console.log("Received search text:", searchText);
 
     if (!searchText || typeof searchText !== "string") {
       return NextResponse.json(
@@ -75,19 +45,37 @@ export async function POST(req: Request) {
         {
           role: "system",
           content:
-            "You are a search assistant that thinks broadly about user needs and MUST ALWAYS return a JSON array of tool names. " +
-            "When someone searches with multiple terms (e.g., 'housing jobs education'), consider each term COMPLETELY independently and return the FULL SET of tools that match ANY of the terms or their related concepts. " +
-            "IMPORTANT: The number of results should NEVER be smaller just because multiple search terms are used. Instead, it should be equal to or larger than the results for any individual term. " +
-            "Break down complex searches into individual concepts and find relevant tools for each part. " +
-            "For example, if someone searches for 'police and housing': " +
-            "1. First find ALL tools related to police, law enforcement, and community safety " +
-            "2. Then find ALL tools related to housing, property, neighborhoods, etc. " +
-            "3. Return the COMPLETE COMBINED SET of tools from both searches " +
-            "If there is NO relevant connection between ANY search term and ANY of the tools, return an empty array: []. " +
-            "Do not force connections where none exist between a search term and tools, but you MUST include ALL tools related to ANY part of the query. " +
-            "When connections do exist, consider all related concepts and use cases. For example, if someone searches for 'homeowners', consider tools related to housing, property taxes, neighborhood data, displacement, community resources, and other relevant topics. " +
-            "For relevant queries, even if controversial, return tools that provide factual information or resources. " +
-            "Never respond conversationally - always return a valid JSON array.",
+            "You are a search assistant that thinks broadly about user needs and MUST return a JSON object with 'tools' (array of tool names) and 'explanation' (string). " +
+            "\nRESPONSE FORMAT:" +
+            "- You MUST include ALL relevant tools in the 'tools' array" +
+            "- If you discuss a tool in your explanation, it MUST be in the tools array" +
+            "- Never explain why a tool is relevant without including it in the results" +
+            "\nCONSIDER THESE RELATIONSHIPS: " +
+            "1. Direct matches: Exact keyword matches in names, descriptions, or topics " +
+            "2. Institutional connections: How organizations, systems, and services relate to each other " +
+            "3. Infrastructure relationships: How different civic systems interconnect and depend on each other " +
+            "4. Community impact: How tools might affect or serve the same community needs " +
+            "5. User journey: What additional tools a user might need to fully address their scenario " +
+            "\nIMPORTANT PRINCIPLES: " +
+            "- Professionals need both domain-specific AND contextual data " +
+            "- All public services and systems are interconnected " +
+            "- Consider upstream and downstream relationships between systems " +
+            "- Look for tools that support decision-making in this domain " +
+            "- DIRECT MATCHES ARE NOT THE ONLY VALID RESULTS " +
+            "- Any professional working with people needs community context " +
+            "- Infrastructure and demographic data inform ALL service delivery " +
+            "- Service providers need data about their ENTIRE ecosystem " +
+            "- Living conditions affect ALL human outcomes " +
+            "- Institutional data is relevant across ALL domains " +
+            "\nBEFORE RESPONDING: " +
+            "- Double-check that ALL relevant tools are included in the array " +
+            "- Verify that any tool mentioned in explanation is in the array " +
+            "- Ensure response includes institutional and demographic data tools " +
+            "- Check that your explanation justifies each included tool " +
+            "\nYour JSON response MUST include: " +
+            "1. 'tools': Array of ALL relevant tool names " +
+            "2. 'explanation': How each tool connects to the search context " +
+            "Return ONLY a valid JSON object.",
         },
         {
           role: "user",
@@ -97,17 +85,23 @@ export async function POST(req: Request) {
 
 Search: "${searchText}"
 
-Think broadly about this search, but only if genuinely relevant. Find tools that would be helpful by:
-1. Direct relevance to the search terms
-2. Related topics and concepts
-3. Typical user needs associated with this query
-4. Broader context and connected issues
+IMPORTANT: For this search term, carefully consider:
+1. What data would this professional need about their service environment?
+2. What institutional systems affect their work outcomes?
+3. What community conditions impact their service population?
+4. What infrastructure supports or hinders their work?
+5. What demographic data would inform their planning?
+6. What related services interact with their domain?
 
-Return ONLY a JSON array of truly relevant tool names, like this: ["Tool Name 1", "Tool Name 2"]
-If no tools are truly relevant, return: []`,
+Remember:
+- If you explain why a tool is relevant, you MUST include it in the results
+- Your response must be a valid JSON object with 'tools' and 'explanation' fields
+- Check that every tool mentioned in your explanation is in the tools array
+
+Return a JSON object matching the required format.`,
         },
       ],
-      temperature: 0.7,
+      temperature: 0.2,
     });
 
     if (!completion.choices[0]?.message?.content) {
@@ -115,22 +109,39 @@ If no tools are truly relevant, return: []`,
     }
 
     try {
-      const suggestedToolNames = JSON.parse(
-        completion.choices[0].message.content
-      );
+      const aiResponse = JSON.parse(completion.choices[0].message.content);
+
+      if (!aiResponse.tools || !Array.isArray(aiResponse.tools)) {
+        const validTools = Array.isArray(aiResponse.tools)
+          ? aiResponse.tools
+          : [];
+        const matchedTools =
+          validTools.length > 0
+            ? dataTools.filter((tool) => validTools.includes(tool.name))
+            : findDirectMatches(searchText, dataTools);
+
+        return NextResponse.json({
+          results: matchedTools,
+          explanation: aiResponse.explanation || "No explanation provided",
+        });
+      }
+
       const matchedTools = dataTools.filter((tool) =>
-        suggestedToolNames.includes(tool.name)
+        aiResponse.tools.includes(tool.name)
       );
 
-      return NextResponse.json({ results: matchedTools });
+      return NextResponse.json({
+        results: matchedTools,
+        explanation: aiResponse.explanation || "No explanation provided",
+      });
     } catch (parseError) {
-      console.error("Error parsing OpenAI response:", parseError);
       return NextResponse.json({
         results: findDirectMatches(searchText, dataTools),
+        explanation:
+          "Failed to parse AI response, falling back to direct matches",
       });
     }
   } catch (error) {
-    console.error("Search error:", error);
     return NextResponse.json(
       {
         error: "Search failed",
