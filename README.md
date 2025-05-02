@@ -1,3 +1,11 @@
+## Setup Environment Variables
+
+Copy the example environment file to a local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
 ## Install Dependencies
 
 ```bash
