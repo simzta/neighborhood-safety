@@ -6,6 +6,12 @@ Copy the example environment file to a local environment file:
 cp .env.example .env.local
 ```
 
+Edit the `.env.local` file with your own values.
+
+```bash
+OPENAI_API_KEY=your-openai-api-key
+```
+
 ## Install Dependencies
 
 ```bash
